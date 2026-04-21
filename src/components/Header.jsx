@@ -69,12 +69,28 @@ const Header = () => {
         <nav className="hidden lg:flex items-center gap-6">
           {[
             { name: 'Khám phá', icon: Compass, path: '/explore' },
-            { name: 'Tính năng', icon: Zap, path: '#' },
+            { name: 'Tính năng', icon: Zap, path: '/#features' },
             { name: 'Bản đồ', icon: MapIcon, path: '/map' },
           ].map((item) => (
             <button 
               key={item.name}
-              onClick={() => item.path !== '#' && navigate(item.path)}
+              onClick={() => {
+                if (item.path.startsWith('/#')) {
+                  const id = item.path.split('#')[1];
+                  const element = document.getElementById(id);
+                  if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    navigate('/');
+                    setTimeout(() => {
+                      const el = document.getElementById(id);
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                  }
+                } else {
+                  navigate(item.path);
+                }
+              }}
               className="flex items-center gap-2 text-[12px] font-bold text-slate-400 hover:text-white transition-all group cursor-pointer bg-transparent border-none outline-none"
             >
               <item.icon size={14} className="group-hover:text-blue-500 transition-colors" />
