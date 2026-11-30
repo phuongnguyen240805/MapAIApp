@@ -15,3 +15,9 @@ Mỗi lỗi ghi ID, TC, môi trường, bước tái hiện, kỳ vọng, thực
 | DEV-04 | Medium | 4 warning thiếu dependencies trong DirectionsPanel/Admin pages | npm run lint | Open |
 | SEC-01 | Medium | validatePassword doc ghi 8 ký tự nhưng code chỉ 6; phía server chưa xác minh | unit test + review auth | Open |
 | PERF-01 | Low | Bundle JS vượt cảnh báo 500 kB | npm run build | Open |
+
+## Retest sau bản sửa frontend, ngày 25/12
+- DEV-01, DEV-02, DEV-03: sửa lỗi lint; lint exit 0, 0 errors. DEV-02 thay effect reset pagination bằng việc reset trong handler thay đổi filter/từ khóa. Hành vi UI Explore vẫn cần kiểm thử trình duyệt.
+- DEV-04: 4 cảnh báo hook dependency tồn tại, chưa xử lý.
+- SEC-01 và PERF-01 vẫn mở.
+- Không đóng lỗi UI hoặc API chưa được kiểm thử; kết quả chỉ xác nhận lint, build và 4 unit tests.

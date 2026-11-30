@@ -1,7 +1,7 @@
 # MapAI · Theo dõi 36 đầu ra VKU
 [Đề cương](https://claude.ai/artifact/P4n5zVN9U6prFjyUQzEd36#week-2) · [Cách chia PR](GIT.md) · [Thiết kế gốc](sources/design.md) · [PAD](sources/PAD.md)
 
-Đây là baseline rà soát thực ngày 25/12/2026. [Nguồn và giới hạn](evidence/source-baseline.md) · [Cửa sổ minh chứng](evidence/review-window.md). Chín tài liệu nguồn từ ZIP được chuẩn hóa tên và tham chiếu chính. Phần bổ sung do AI soạn cần nhóm duyệt. Các ô trống chưa có bằng chứng nghiệm thu. Ghi người thực hiện, link và SHA khi có. Chỉ đếm các mục đã duyệt khi tính tỷ lệ nội bộ.
+Đây là baseline rà soát thực ngày 25/12/2026. [Nguồn và giới hạn](evidence/source-baseline.md) · [Cửa sổ minh chứng](evidence/review-window.md). [Kế hoạch đan xen](interleaved-execution.md) · [Audit theo từng tiêu chí](evidence/coverage-2026-12-25.md). Chín tài liệu nguồn từ ZIP được chuẩn hóa tên và tham chiếu chính. Phần bổ sung do AI soạn cần nhóm duyệt. Các ô trống chưa có bằng chứng nghiệm thu. Ghi người thực hiện, link và SHA khi có. Chỉ đếm các mục đã duyệt khi tính tỷ lệ nội bộ.
 
 ## Tuần 1
 
@@ -31,7 +31,7 @@
 
 |Mã|Đầu ra|Tình trạng|Người làm|Issue / PR / minh chứng|
 |---|---|---|---|---|
-|W3-01|[Development environment](W3/setup.md)|Đã chạy build; lint lỗi| | |
+|W3-01|[Development environment](W3/setup.md)|Build PASS; lint exit 0 (4 warnings)| | |
 |W3-02|[Repository and project structure](W3/structure.md)|Có snapshot code| | |
 |W3-03|[Database and API foundation](W3/api.md)|Có API client; DB chưa xác minh| | |
 |W3-04|[Initial working application](W3/smoke.md)|Build và HTTP smoke PASS; UI chưa chạy| | |
@@ -52,7 +52,7 @@
 |Mã|Đầu ra|Tình trạng|Người làm|Issue / PR / minh chứng|
 |---|---|---|---|---|
 |W5-01|[Test Execution Report](W5/test-report.md)|Có log kỹ thuật; 20 AC chưa chạy| | |
-|W5-02|[Defect Log](W5/bugs.md)|Có lỗi lint/quality| | |
+|W5-02|[Defect Log](W5/bugs.md)|Đã xử lý 6 lỗi; còn 4 warnings/quality| | |
 |W5-03|[UAT Results](W5/uat.md)|Chưa UAT| | |
 |W5-04|[Deployed MVP](W5/deploy.md)|Chưa xác minh deploy| | |
 |W5-05|[Release Notes](W5/release.md)|Ghi chú import; chưa phát hành| | |

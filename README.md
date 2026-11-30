@@ -26,12 +26,12 @@ MapAI hướng tới việc giúp khách du lịch và người dân tìm, chọ
 |---|---|---|---|
 | W1 · Discover & Validate | [Discovery](docs/mapai-scrum/W1/discovery.md), [Persona](docs/mapai-scrum/sources/personas.md), [BA](docs/mapai-scrum/sources/BA.md) | mapai-po, mapai-ba | Tài liệu/giả thuyết có; cần validation thực |
 | W2 · Define & Design | [PRD](docs/mapai-scrum/W2/PRD.md), [Journey](docs/mapai-scrum/sources/journey-features.md), [Backlog](docs/mapai-scrum/sources/backlog.md), [Prototype](docs/mapai-scrum/W2/prototype.html), [Architecture](docs/mapai-scrum/W2/architecture.md) | mapai-ba, mapai-figma | Đã chuẩn bị; cần PO, Figma và backend xác nhận |
-| W3 · Develop I | [Setup](docs/mapai-scrum/W3/setup.md), [Structure](docs/mapai-scrum/W3/structure.md), [API](docs/mapai-scrum/W3/api.md), [Review](docs/mapai-scrum/W3/review.md) | mapai-dev, mapai-scrum | Build PASS; chưa xác minh DB và review mới |
+| W3 · Develop I | [Setup](docs/mapai-scrum/W3/setup.md), [Structure](docs/mapai-scrum/W3/structure.md), [API](docs/mapai-scrum/W3/api.md), [Review](docs/mapai-scrum/W3/review.md) | mapai-dev, mapai-scrum | Build PASS; lint không còn error; chưa xác minh DB và review mới |
 | W4 · Develop II | [Code](src/), [MVP](docs/mapai-scrum/W4/mvp.md), [Test cases](docs/mapai-scrum/W4/cases.md), [Test results](docs/mapai-scrum/W4/results.md) | mapai-dev, mapai-qa | 4 unit test PASS; tích hợp chưa chạy |
-| W5 · Verify & Release | [Test report](docs/mapai-scrum/W5/test-report.md), [Defect log](docs/mapai-scrum/W5/bugs.md), [UAT](docs/mapai-scrum/W5/uat.md), [Deployment](docs/mapai-scrum/W5/deploy.md), [Usage guide](docs/mapai-scrum/W5/guide.md) | mapai-qa, mapai-dev | Lint còn lỗi; chưa có UAT/deploy xác minh |
+| W5 · Verify & Release | [Test report](docs/mapai-scrum/W5/test-report.md), [Defect log](docs/mapai-scrum/W5/bugs.md), [UAT](docs/mapai-scrum/W5/uat.md), [Deployment](docs/mapai-scrum/W5/deploy.md), [Usage guide](docs/mapai-scrum/W5/guide.md) | mapai-qa, mapai-dev | Lint còn cảnh báo; chưa có UAT/deploy xác minh |
 | W6 · Validate & Showcase | [SDLC index](docs/mapai-scrum/README.md), [Value](docs/mapai-scrum/W6/value.md), [Demo outline](docs/mapai-scrum/W6/slides.md), [Retro](docs/mapai-scrum/W6/retro.md) | mapai-scrum, mapai-po | Cần nhóm nghiệm thu và đo giá trị |
 
-Xem [checklist 36 tiêu chí](docs/mapai-scrum/README.md), [nguồn và giới hạn](docs/mapai-scrum/evidence/source-baseline.md), [bảng đối chiếu 20/10–15/12](docs/mapai-scrum/evidence/review-window.md). Tài liệu có sẵn không đồng nghĩa nghiệm thu đủ 36/36.
+Xem [checklist 36 tiêu chí](docs/mapai-scrum/README.md), [kế hoạch 9 vòng đan xen](docs/mapai-scrum/interleaved-execution.md), [nguồn và giới hạn](docs/mapai-scrum/evidence/source-baseline.md), [bảng đối chiếu 20/10–15/12](docs/mapai-scrum/evidence/review-window.md). Tài liệu có sẵn không đồng nghĩa nghiệm thu đủ 36/36.
 
 ## 3. Tech stack
 
@@ -60,7 +60,7 @@ npm run lint
 npm run preview
 ```
 
-Baseline đã kiểm tra ngày 25/12/2026: `npm ci` PASS, `npm run build` PASS, 4/4 unit tests PASS; HTTP preview 200 trên 4 đường dẫn; lint FAIL (6 errors, 4 warnings), xem defect log. Chưa chạy backend/integration, UAT hoặc xác minh bản phát hành.
+Baseline đã kiểm tra ngày 25/12/2026: `npm ci` PASS, `npm run build` PASS, 4/4 unit tests PASS; HTTP preview 200 trên 4 đường dẫn; baseline lint ban đầu FAIL (6 errors, 4 warnings). Sau bản sửa ngày 25/12, lint exit 0 với 0 errors và 4 warnings tồn tại; build và 4 unit test tiếp tục PASS. Xem defect log. Chưa chạy backend/integration, UAT hoặc xác minh bản phát hành.
 
 ## 5. Cấu trúc
 
