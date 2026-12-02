@@ -53,3 +53,6 @@ Nếu có bằng chứng US-03 hiển thị kết quả cũ khi nhập liên ti�
 - [ ] Đã đối chiếu AC và ghi cả kết quả thất bại.
 - [ ] Reviewer đã đọc thay đổi và ghi nhận xét của chính mình.
 - [ ] Đã đính kèm liên kết thực tế và cập nhật trạng thái sau merge.
+
+## Thứ tự thực hiện đan xen
+Sử dụng [kế hoạch 9 vòng](interleaved-execution.md) cùng bảng phân công gốc. Mỗi vòng cân bằng bốn đầu việc, không áp đặt ngày hồi tố. Mỗi nhiệm vụ chỉ commit khi có thay đổi đã kiểm chứng.
