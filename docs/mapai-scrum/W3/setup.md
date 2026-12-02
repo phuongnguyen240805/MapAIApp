@@ -12,3 +12,8 @@
 - `npm run build`: PASS, Vite 8.0.1, 2737 modules; cảnh báo bundle JS ~1.97 MB (gzip 548 KB).
 - `npm run lint`: FAIL, 6 errors và 4 warnings trong mã nguồn có sẵn. Xem [defect log](../W5/bugs.md).
 - Môi trường backend và cả flow có đăng nhập chưa kiểm chứng; không coi build là E2E.
+
+## Chạy lại sau bản sửa frontend 25/12 (W3-01)
+- npm ci PASS; npm run lint exit 0, không còn lỗi; còn 4 cảnh báo hook dependency.
+- npm run build PASS, cảnh báo kích thước bundle vẫn tồn tại.
+- npm test PASS 4/4 unit tests. Chưa chạy trình duyệt hoặc tích hợp backend.
