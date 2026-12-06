@@ -55,7 +55,7 @@ A = PO/BA; B = FE/UX; C = API/DevOps; D = QA/SM. Bảng cân bằng 9 đầu vi�
 2. B: W3-04 hoặc W4-01: xác minh UI với demo account/test backend thật, đọc dev findings.
 3. C/D: W3-01 và W5-02: xử lý lỗi lint hiện có, chạy npm ci/build/lint/test và bổ sung kết quả thật. W4-02 bị chặn đến khi có backend hợp lệ.
 
-Đây là 36 đầu việc checklist, không phải quota commit. Số commit thực phụ thuộc các thay đổi độc lập và kết quả review. Không chia lại lịch sử 15 commit đã merge.
+Đối chiếu chín vòng với [ba chặng 20/10–15/12/2026](evidence/review-window.md). Các vai trò vẫn chia đều chín đầu việc. Số commit thực phụ thuộc các thay đổi độc lập, kích thước công việc và kết quả review.
 
 ## Quyết định ngày 25/12/2026
 Đã duyệt thực hiện patch xử lý lint (W3-01/W4-05/W5-02) như bước độc lập có thể làm ngay, không cần backend. Việc duyệt này chỉ cho phép triển khai thay đổi đã kiểm thử, không xác nhận nghiệm thu sản phẩm hoặc lịch sử các Sprint. Trình tự PR hiện tại: tài liệu kế hoạch → sửa frontend → chứng cứ QA. Các nhiệm vụ còn lại chỉ chuyển Done khi có diff, kết quả kiểm tra và review thực.
