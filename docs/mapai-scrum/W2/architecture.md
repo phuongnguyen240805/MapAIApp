@@ -44,3 +44,21 @@ GET /places?q=... trả items và sourceStatus. PUT /me/favorites/{id} lưu lặ
 
 ## Lưu ý về baseline đã nhập
 ERD trên là thiết kế đề xuất, không phải schema đã triển khai. [API client đối chiếu code](../W3/api.md) sử dụng /location, /map/search, /map/direction và /ai/ask; không khẳng định endpoint /places hay /me/favorites đã tồn tại.
+
+## Kiến trúc đối chiếu trong code
+
+| Phạm vi | Quan sát tĩnh |
+|---|---|
+| MapAIApp frontend | React Router và `ProtectedRoute` kiểm màn hình theo phiên. `MapPage` điều phối UI bản đồ, chat và chỉ đường. `src/services` chuyển yêu cầu tới `VITE_API_BASE_URL`. `MapLibreView` tải bản đồ nền riêng |
+| Backend tham chiếu MapAi_test | [Kiến trúc tại 88f4b63](https://github.com/PhamCongPhu123/MapAi_test/blob/88f4b63/ARCHITECTURE.md) và .NET solution liệt kê lớp API, Application, Domain, Infrastructure. Đọc [MapAIContext](https://github.com/PhamCongPhu123/MapAi_test/blob/88f4b63/MapAI_BE-main/src/MapAI.Infrastructure/Persistence/MapAIContext.cs) và [migration Places & Reviews](https://github.com/PhamCongPhu123/MapAi_test/blob/88f4b63/MapAI_BE-main/src/MapAI.Infrastructure/Persistence/Migrations/20261108092824_AddCommunityPlacesAndReviews.cs) để kiểm schema phiên bản ấy |
+
+```mermaid
+erDiagram
+ USERS ||--o{ ACCOUNT_TOKENS : has
+ USERS o|--o{ LOCATIONS : submits
+ USERS o|--o{ LOCATIONS : moderates
+ USERS ||--o{ LOCATION_REVIEWS : writes
+ LOCATIONS ||--o{ LOCATION_REVIEWS : receives
+```
+
+Email có chỉ mục duy nhất. Một người viết tối đa một review cho mỗi địa điểm theo khóa duy nhất `(LocationId, UserId)`, rating từ 1 đến 5. Hai khóa người gửi và người duyệt trên Location có thể rỗng. Đây là schema mã nguồn của repo tham chiếu. Trạng thái migration và DB ở môi trường dự thi cần xác minh qua môi trường chạy.
