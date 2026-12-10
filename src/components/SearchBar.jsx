@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Search, MapPin, X, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -24,36 +24,45 @@ const SearchBar = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const searchLocation = useCallback(async (text) => {
-    if (!text.trim() || text.length < 2) { // Giảm xuống 2 ký tự để nhạy hơn
-      setResults([]);
-      return;
-    }
-
-    setIsLoading(true);
-    try {
-      const data = await searchLocations(text);
-      setResults(data);
-      setShowResults(true);
-    } catch (_error) {
-      console.error('Search error:', _error);
-      addToast("Không thể tìm kiếm địa điểm này", "error");
-    } finally {
-      setIsLoading(false);
-    }
-  }, [addToast]);
-
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (query) searchLocation(query);
+    const text = query.trim();
+    if (text.length < 2) return;
+
+    let isCurrentQuery = true;
+    const timer = setTimeout(async () => {
+      setIsLoading(true);
+      try {
+        const data = await searchLocations(text);
+        if (!isCurrentQuery) return;
+        setResults(data);
+        setShowResults(true);
+      } catch (error) {
+        if (!isCurrentQuery) return;
+        console.error('Search error:', error);
+        addToast("Không thể tìm kiếm địa điểm này", "error");
+      } finally {
+        if (isCurrentQuery) setIsLoading(false);
+      }
     }, 1000);
-    return () => clearTimeout(timer);
-  }, [query, searchLocation]);
+
+    return () => {
+      isCurrentQuery = false;
+      clearTimeout(timer);
+    };
+  }, [query, addToast]);
+
+  const updateQuery = (text) => {
+    if (text === query) return;
+    setQuery(text);
+    setResults([]);
+    setShowResults(false);
+    setIsLoading(false);
+  };
 
   const handleSelect = (result) => {
     const lat = result.lat;
     const lon = result.lon;
-    setQuery(result.display_name);
+    updateQuery(result.display_name);
     setShowResults(false);
     
     // Đẩy lên URL dưới dạng map?lat=?&lng=?
@@ -69,14 +78,15 @@ const SearchBar = () => {
         <input
           type="text"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => updateQuery(e.target.value)}
           onFocus={() => query.length >= 3 && setShowResults(true)}
           placeholder="Tìm địa điểm, địa chỉ..."
           className="w-full bg-slate-950/40 backdrop-blur-2xl border border-white/10 rounded-xl py-3 pl-11 pr-10 focus:outline-none focus:ring-2 focus:ring-blue-500/40 transition-all text-[13px] text-white placeholder:text-white/30 shadow-lg hover:bg-slate-950/60"
         />
         {query && (
           <button 
-            onClick={() => { setQuery(''); setResults([]); }}
+            onClick={() => updateQuery('')}
+            aria-label="Xóa tìm kiếm"
             className="absolute right-4 text-white/40 hover:text-white transition-colors"
           >
             <X size={14} />
