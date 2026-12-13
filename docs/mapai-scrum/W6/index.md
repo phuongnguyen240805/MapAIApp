@@ -7,4 +7,4 @@ Rà từng dòng README, liên kết từ BG đến TC, PR và bản phát hành
 |—|—|Chưa xác minh|—|—|
 
 ## Kiểm tra repo
-Mục lục 36 tiêu chí tại [README](../README.md). Skill gốc tại [/.agents/skills](../../../.agents/skills/). Các mục cần dữ liệu thực tế gồm validation, Figma live, backend/DB, integration, UAT, deployment, giá trị đo được và retrospective có người tham gia.
+Mục lục 36 tiêu chí tại [README](../README.md). Xem [bằng chứng Git](../evidence/review-window.md), [mẫu sử dụng AI skill](skills/README.md) và [bản trình bày](slides.md). Các mục cần làm tiếp gồm validation với người dùng, Figma Present/token, backend và DB chạy thật, tích hợp, UAT, xác nhận SHA deploy, đo giá trị và retrospective có người tham gia.
