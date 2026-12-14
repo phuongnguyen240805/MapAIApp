@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import MainLayout from './components/MainLayout'
 import Home from './pages/Home'
 import Login from './pages/Login'
@@ -22,12 +22,15 @@ import './App.css'
 
 function App() {
   const { user } = useAuth();
+  const location = useLocation();
 
   // Helper to get redirect path based on role
   const getHomeRedirect = () => {
     if (user?.role === 'Admin' || user?.role == 0) return "/admin/dashboard";
     return "/";
   };
+  const homeRedirect = getHomeRedirect();
+  const loginRedirect = homeRedirect === '/' ? location.state?.from || homeRedirect : homeRedirect;
 
   return (
     <Routes>
@@ -36,7 +39,7 @@ function App() {
         <Route path="/" element={<Home />} />
         
         {/* Auth routes - redirect to home if already logged in */}
-        <Route path="/login" element={user ? <Navigate to={getHomeRedirect()} replace /> : <Login />} />
+        <Route path="/login" element={user ? <Navigate to={loginRedirect} replace /> : <Login />} />
         <Route path="/register" element={user ? <Navigate to={getHomeRedirect()} replace /> : <Register />} />
         <Route path="/verify-email" element={<VerifyEmail />} />
         <Route path="/forgot-password" element={user ? <Navigate to={getHomeRedirect()} replace /> : <ForgotPassword />} />
