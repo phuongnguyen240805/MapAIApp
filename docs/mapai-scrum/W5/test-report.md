@@ -5,24 +5,24 @@ Ghi SHA, môi trường, thiết bị, ngày và người kiểm tra trước m�
 |Case|Trạng thái|Thực tế|Log / lỗi|
 |---|---|---|---|
 |TC-01-A|Chưa chạy|—|—|
-|TC-01-B|Chưa chạy|—|—|
+|TC-01-B|Đạt một phần|Prototype tìm và mở tuyến mẫu ở ba viewport. Chưa chạy toàn bộ PF-01–06.|[Prototype](../W2/check.md)|
 |TC-02-A|Chưa chạy|—|—|
 |TC-02-B|Chưa chạy|—|—|
 |TC-03-A|Chưa chạy|—|—|
-|TC-03-B|Chưa chạy đủ AC|Đã thêm cleanup ở ô tìm kiếm. Cần browser với hai phản hồi sai thứ tự và kiểm trạng thái Partial/Empty|DEV-05|
+|TC-03-B|Đạt một phần|Browser giữ kết quả B khi A trả sau và xóa được gợi ý. Chưa kiểm phân biệt Partial và Empty.|DEV-05|
 |TC-04-A|Chưa chạy|—|—|
 |TC-04-B|Chưa chạy|—|—|
 |TC-05-A|Chưa chạy|—|—|
 |TC-05-B|Chưa chạy|—|—|
 |TC-06-A|Chưa chạy|—|—|
 |TC-06-B|Chưa chạy|—|—|
-|TC-07-A|Chưa chạy|—|—|
-|TC-07-B|Chưa chạy|—|—|
+|TC-07-A|Đạt một phần|Đăng nhập giả lập quay lại đúng path và query bản đồ. Chưa chạy đăng ký, đăng xuất và server thật.|DEV-06|
+|TC-07-B|Đạt một phần|UI hiển thị lỗi và giữ email. Chưa kiểm thông báo theo trường và log trên môi trường thật.|[Ca trình duyệt](../../../tests/browser/map.spec.js)|
 |TC-08-A|Chưa chạy|—|—|
 |TC-08-B|Chưa chạy|—|—|
 |TC-09-A|Chưa chạy|—|—|
 |TC-09-B|Chưa chạy|—|—|
-|TC-10-A|Bị chặn|Trang chủ URL tham chiếu 200, Trip Planner 404, chưa xác định SHA deploy đúng baseline|[Kết quả GET](deploy.md)|
+|TC-10-A|Bị chặn|Trang chủ URL tham chiếu 200. Truy cập trực tiếp /map, /login và /trip-planner đều 404. Chưa xác định SHA deploy.|[Kết quả GET](deploy.md)|
 |TC-10-B|Chưa chạy|—|—|
 
 ## Kiểm tra kỹ thuật độc lập (không thay cho 20 AC)
@@ -44,6 +44,10 @@ Ghi SHA, môi trường, thiết bị, ngày và người kiểm tra trước m�
 | npm run build | PASS | Cảnh báo bundle vẫn còn |
 | Explore UI / API / UAT | Chưa chạy | Chưa có môi trường browser + backend đã xác minh |
 
-## Lượt kiểm tra tại 5111efa
+## Lượt kiểm tra tại 2a1149f
 
 `npm test` đạt 7/7 (4 unit validator và 3 service/HTTP client với fixture). `npm run build` đạt, còn cảnh báo kích thước bundle. `npm run lint` exit 0, còn 4 cảnh báo cũ. Kết quả fixture và compile được ghi riêng với 20 AC. Xem [kết quả chi tiết](../W4/results.md).
+
+## Lượt kiểm tra tại 564a9ce
+
+Có 4/20 TC đã kiểm một phần, 1/20 bị chặn bởi môi trường và 15/20 chưa chạy. Bộ kiểm tự động đạt 7/7 ca Node và 5/5 ca trình duyệt. Xem [phạm vi fixture và cách chạy](../W4/results.md#kiểm-thử-trình-duyệt-tại-564a9ce).

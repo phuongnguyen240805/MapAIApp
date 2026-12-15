@@ -17,6 +17,8 @@ Khoảng theo dõi gồm 57 ngày theo giờ Việt Nam, đi qua tháng 10, 11 v
 
 Tên theo Git của 41 commit MapAi_test là `Cong phu` (3), `le quoc dat` (24) và `Đạt Lê` (14). Đây là ba chuỗi tác giả, chưa xác nhận tương ứng với ba tài khoản, người trong nhóm hay collaborator mới của MapAIApp. Các mốc ở trên thuộc repo tham chiếu. Xem [nguồn và đối chiếu tree](source-baseline.md).
 
+[Lịch ngày Git được đặt lại trên MapAIApp](main-commit-schedule.md) ghi các mốc được gán cho main. Bảng phía trên đối chiếu commit theo các repo nguồn.
+
 ## Phân công và nối bằng chứng
 
 Nhóm dùng bốn suất A (PO/BA), B (FE/UX), C (API/DevOps) và D (QA/Scrum Master). Mỗi vai trò nhận chín mục trong [bảng 36 tiêu chí](../interleaved-execution.md), ước lượng lại khi planning. Người làm ghi PR và reviewer ở đúng dòng tiêu chí. Khi nhóm xác nhận minh chứng ngoài Git cho khoảng trống, ghi nguồn và ngày gốc vào dòng tương ứng.

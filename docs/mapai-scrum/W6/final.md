@@ -7,4 +7,4 @@ Chốt tag và URL. Demo tìm → chọn → mở đường → lưu. Thử mộ
 |—|—|Chưa xác minh|—|—|
 
 ## Phiên bản dùng để chuẩn bị demo
-Snapshot FE f082019 được kiểm qua bản import. Lượt xác minh mới đạt build và 7/7 test. Dùng [hướng dẫn](../W5/guide.md) để demo tìm → chi tiết → chỉ đường sau khi kết nối backend và tài khoản thử. Nếu môi trường thật chưa sẵn sàng, trình chiếu [prototype](../W2/prototype.html) với dữ liệu mẫu và trình bày đúng phạm vi. Xem [truy cập bản triển khai](../W5/deploy.md).
+Snapshot FE f082019 được kiểm qua bản import. Tại `564a9ce`, build, 7/7 ca Node và 5/5 ca trình duyệt đều đạt. Dùng [hướng dẫn](../W5/guide.md) để demo tìm → chi tiết → chỉ đường sau khi kết nối backend và tài khoản thử. Có thể trình chiếu [prototype dữ liệu mẫu](../W2/prototype.html) khi môi trường thật chưa sẵn sàng. Xem [truy cập bản triển khai](../W5/deploy.md).
