@@ -1,78 +1,71 @@
 # MapAI · Theo dõi 36 đầu ra VKU
-[Đề cương](https://claude.ai/artifact/P4n5zVN9U6prFjyUQzEd36#week-2) · [Cách chia PR](GIT.md) · [Thiết kế gốc](sources/design.md) · [PAD](sources/PAD.md)
 
-Bảng bàn giao đã cập nhật theo [nguồn và giới hạn](evidence/source-baseline.md), [mốc 20/10–15/12/2026](evidence/review-window.md) và [bốn vai trò](interleaved-execution.md). [Audit gốc](evidence/coverage-2026-12-25.md) lưu riêng tại mốc `2bd6d14`. Bảng dưới có liên kết cho 36 đầu ra. Người thực hiện và reviewer ghi vào từng dòng sau khi có người nhận việc và minh chứng thực tế.
+Rà soát trên `main` tại `e949c00` và cập nhật sau lượt kiểm thử `67f9f84` ngày 25/12/2026. [Đề cương](https://claude.ai/artifact/P4n5zVN9U6prFjyUQzEd36#week-2) · [Bằng chứng Git 20/10–15/12](evidence/review-window.md) · [Phân công nhóm](team-work-plan.md) · [Audit trước đó](evidence/coverage-2026-12-25.md).
+
+**19 có minh chứng cho đầu ra, 14 có minh chứng một phần, 3 chờ dữ liệu thực tế.** Trạng thái mô tả bằng chứng trong repo. Các quyết định nghiệm thu thuộc nhóm và giảng viên.
 
 ## Tuần 1
 
-|Mã|Đầu ra|Tình trạng|Người làm|Issue / PR / minh chứng|
-|---|---|---|---|---|
-|W1-01|[Opportunity Backlog](W1/discovery.md)|Chờ duyệt| | |
-|W1-02|[Problem Statement](W1/discovery.md)|Chờ duyệt| | |
-|W1-03|[Target User / Persona](sources/personas.md)|Chờ duyệt| | |
-|W1-04|[Evidence of problem validation](W1/discovery.md)|Có nghiên cứu thứ cấp; chờ người dùng thử| | |
-|W1-05|[Business Goal & Expected Outcome](sources/BA.md)|Chờ duyệt| | |
-|W1-06|[Initial Product Opportunity Canvas](W1/discovery.md)|Chờ duyệt| | |
+| Mã | Đầu ra | Minh chứng | Đã có và phần cần bổ sung |
+|---|---|---|---|
+| W1-01 | [Opportunity Backlog](W1/discovery.md) | Có | Ba cơ hội được ưu tiên và có giả thuyết để kiểm chứng. |
+| W1-02 | [Problem Statement](W1/discovery.md) | Có | Nêu người dùng, bối cảnh và việc phải nhập lại thông tin khi đổi ứng dụng. |
+| W1-03 | [Target User / Persona](sources/personas.md) | Có | Có ba persona giả định và xác định P1 làm đối tượng ưu tiên. |
+| W1-04 | [Evidence of problem validation](W1/discovery.md) | Một phần | Có nghiên cứu thứ cấp. Còn thiếu quan sát hoặc phỏng vấn người dùng có ngày và mẫu số. |
+| W1-05 | [Business Goal & Expected Outcome](sources/BA.md) | Có | Có mục tiêu BG-01–04. Số đo thực tế được theo dõi ở W6-04. |
+| W1-06 | [Initial Product Opportunity Canvas](W1/discovery.md) | Có | Có vấn đề, giả định, thử nghiệm và điều kiện quyết định. |
 
 ## Tuần 2
 
-|Mã|Đầu ra|Tình trạng|Người làm|Issue / PR / minh chứng|
-|---|---|---|---|---|
-|W2-01|[Product Vision](W2/PRD.md)|Chờ duyệt| | |
-|W2-02|[Value Proposition](W2/PRD.md)|Chờ duyệt| | |
-|W2-03|[PRD](W2/PRD.md)|Đối chiếu FR01–07 với code; chờ PO chốt| | |
-|W2-04|[User Journey Map](sources/journey-features.md)|Chờ duyệt| | |
-|W2-05|[Product Backlog](sources/backlog.md)|Chờ duyệt| | |
-|W2-06|[User Stories and Acceptance Criteria](sources/backlog.md)|Chờ duyệt| | |
-|W2-07|[UI/UX Prototype](W2/prototype.html)|Có prototype mẫu và [bốn cụm Figma](W2/check.md); chờ review tương tác| | |
-|W2-08|[Solution Architecture and Database Design](W2/architecture.md)|Có ERD đề xuất và schema code tham chiếu; chờ xác minh môi trường| | |
+| Mã | Đầu ra | Minh chứng | Đã có và phần cần bổ sung |
+|---|---|---|---|
+| W2-01 | [Product Vision](W2/PRD.md) | Có | Tầm nhìn mô tả người dùng và hành trình tiếng Việt từ nhu cầu tới điểm đến. |
+| W2-02 | [Value Proposition](W2/PRD.md) | Có | Mô tả giá trị của việc tìm, xem và mở đường trên cùng bản đồ. |
+| W2-03 | [PRD](W2/PRD.md) | Một phần | Có FR01–07 và truy vết theo code. PO cần chốt phạm vi Guest và yêu thích trước phát hành. |
+| W2-04 | [User Journey Map](sources/journey-features.md) | Có | Hành trình và điểm vướng đã được đặc tả. |
+| W2-05 | [Product Backlog](sources/backlog.md) | Có | Có mức ưu tiên, ước lượng và mục ngoài MVP. PO cần chốt phạm vi phát hành ở W2-03. |
+| W2-06 | [User Stories and Acceptance Criteria](sources/backlog.md) | Có | Có 10 story và 20 ca nghiệm thu. Kết quả thực thi nằm ở W5-01. |
+| W2-07 | [UI/UX Prototype](W2/check.md) | Một phần | Đã xem bốn cụm Figma và chạy tìm → chi tiết → tuyến mẫu trên ba viewport. Còn thiếu kiểm tra luồng khác và Figma Present. |
+| W2-08 | [Solution Architecture and Database Design](W2/architecture.md) | Một phần | Có ERD và schema tham chiếu ghim SHA. Còn thiếu xác minh schema của môi trường bàn giao. |
 
 ## Tuần 3
 
-|Mã|Đầu ra|Tình trạng|Người làm|Issue / PR / minh chứng|
-|---|---|---|---|---|
-|W3-01|[Development environment](W3/setup.md)|Build PASS; lint exit 0 (4 warnings)| | |
-|W3-02|[Repository and project structure](W3/structure.md)|Có snapshot code| | |
-|W3-03|[Database and API foundation](W3/api.md)|Đã đối chiếu client, controller và migration tham chiếu| | |
-|W3-04|[Initial working application](W3/smoke.md)|Build và HTTP smoke PASS; UI chưa chạy| | |
-|W3-05|[Pull Requests and code review records](W3/review.md)|Có PR nguồn và ba PR MapAIApp; chờ review submission| | |
+| Mã | Đầu ra | Minh chứng | Đã có và phần cần bổ sung |
+|---|---|---|---|
+| W3-01 | [Development environment](W3/setup.md) | Có | Cài theo lockfile, build và lint chạy được. Lint còn bốn cảnh báo. |
+| W3-02 | [Repository and project structure](W3/structure.md) | Có | Chỉ rõ entry point, router, cấu trúc module và nguồn import. |
+| W3-03 | [Database and API foundation](W3/api.md) | Một phần | Đã đối chiếu mã client, controller và migration từ repo tham chiếu. Cần chạy trên backend được xác nhận. |
+| W3-04 | [Initial working application](W3/smoke.md) | Có | Ứng dụng render và quay lại bản đồ sau khi đăng nhập với API giả lập trên Edge. |
+| W3-05 | [Pull Requests and code review records](W3/review.md) | Một phần | Có PR nguồn và ba PR MapAIApp. Còn thiếu review submission của thành viên. |
 
 ## Tuần 4
 
-|Mã|Đầu ra|Tình trạng|Người làm|Issue / PR / minh chứng|
-|---|---|---|---|---|
-|W4-01|[Core MVP features](W4/mvp.md)|Có FR01–06 FE; FR07 thiếu| | |
-|W4-02|[Integrated frontend and backend](W4/integration.md)|Client đã kiểm bằng fixture; chờ backend thật| | |
-|W4-03|[Test Cases and Test Data](W4/cases.md)|20 ca dự kiến| | |
-|W4-04|[Unit and Integration Test Results](W4/results.md)|4 unit và 3 fixture PASS; chờ tích hợp thật| | |
-|W4-05|[Updated technical documentation](W4/changes.md)|Tài liệu cập nhật hôm nay| | |
+| Mã | Đầu ra | Minh chứng | Đã có và phần cần bổ sung |
+|---|---|---|---|
+| W4-01 | [Core MVP features](W4/mvp.md) | Một phần | Có code FR01–06 và kiểm một phần trên browser. FR07 yêu thích và AC còn lại chưa đủ. |
+| W4-02 | [Integrated frontend and backend](W4/integration.md) | Một phần | Có các bài kiểm service và browser với fixture. Cần đúng FE/BE SHA và môi trường thật. |
+| W4-03 | [Test Cases and Test Data](W4/cases.md) | Có | Có 20 ca và dữ liệu mẫu. Code test chạy lại dùng dữ liệu giả lập. |
+| W4-04 | [Unit and Integration Test Results](W4/results.md) | Một phần | Có 7 kiểm thử Node và 5 kiểm thử browser đạt. Cần bổ sung lần chạy tích hợp với backend thật. |
+| W4-05 | [Updated technical documentation](W4/changes.md) | Có | Có tài liệu kiến trúc, API, thay đổi chuyển hướng và hướng dẫn chạy test. |
 
 ## Tuần 5
 
-|Mã|Đầu ra|Tình trạng|Người làm|Issue / PR / minh chứng|
-|---|---|---|---|---|
-|W5-01|[Test Execution Report](W5/test-report.md)|Có kết quả kỹ thuật; cần chạy đủ 20 AC| | |
-|W5-02|[Defect Log](W5/bugs.md)|Có lỗi và cách kiểm lại; còn 4 warning và cần tái kiểm search| | |
-|W5-03|[UAT Results](W5/uat.md)|Chưa UAT| | |
-|W5-04|[Deployed MVP](W5/deploy.md)|Trang chủ 200, Trip Planner 404, chờ SHA deploy| | |
-|W5-05|[Release Notes](W5/release.md)|Có ghi chú bản xem xét; chờ tag phát hành| | |
-|W5-06|[Product Usage Guide](W5/guide.md)|Có hướng dẫn theo code và đường demo bằng mẫu| | |
+| Mã | Đầu ra | Minh chứng | Đã có và phần cần bổ sung |
+|---|---|---|---|
+| W5-01 | [Test Execution Report](W5/test-report.md) | Một phần | Có kết quả theo ca và phạm vi đã chạy. Cần chạy đủ 20 TC để kết luận nghiệm thu. |
+| W5-02 | [Defect Log](W5/bugs.md) | Có | Có cách tái hiện, SHA sửa và kết quả kiểm lại cho ô tìm kiếm và chuyển hướng. |
+| W5-03 | [UAT Results](W5/uat.md) | Chờ | Cần kết quả từ người dùng thử và quyết định chấp nhận. |
+| W5-04 | [Deployed MVP](W5/deploy.md) | Một phần | URL tham chiếu có trang chủ 200. Đường dẫn trực tiếp trả 404 và chưa xác minh SHA bàn giao. |
+| W5-05 | [Release Notes](W5/release.md) | Một phần | Có ghi chú ứng viên phát hành. Repo chưa có tag hoặc xác nhận phát hành. |
+| W5-06 | [Product Usage Guide](W5/guide.md) | Có | Có hướng dẫn theo code và lối chạy prototype bằng dữ liệu mẫu. |
 
 ## Tuần 6
 
-|Mã|Đầu ra|Tình trạng|Người làm|Issue / PR / minh chứng|
-|---|---|---|---|---|
-|W6-01|[Final Working Product](W6/final.md)|Build PASS; chưa nghiệm thu| | |
-|W6-02|[Complete SDLC Artifact Repository](W6/index.md)|Mục lục toàn bộ 36 mục| | |
-|W6-03|[AI Skills Kit](W6/skills/README.md)|6 skill kèm đầu vào và đầu ra dự án; chờ review nhóm| | |
-|W6-04|[Product Value Assessment](W6/value.md)|Chưa có số đo| | |
-|W6-05|[Final Presentation](W6/slides.md)|10 slide Markdown/Marp có lời dẫn và link; chờ nhóm duyệt| | |
-|W6-06|[Team Retrospective](W6/retro.md)|Phiếu retro; chưa có sự kiện| | |
-
-## Cần kiểm tra thêm
-
-- Evidence of problem validation — Thu quan sát theo phiếu, đính kèm bằng chứng ẩn danh và kết luận.
-- UI/UX Prototype — Mô phỏng tìm, xem và mở đường. Bổ sung luồng AI, tài khoản, lưu và lỗi theo sources/design.md.
-- Solution Architecture and Database Design — Duyệt mô hình đề xuất và so với schema backend.
-- Test Execution Report — Điền kết quả từng ca trên bản build cụ thể.
-- AI Skills Kit — Chạy thử PO, BA, Dev, QA. Ghi đầu vào, đầu ra, người kiểm tra và thay đổi sau góp ý.
+| Mã | Đầu ra | Minh chứng | Đã có và phần cần bổ sung |
+|---|---|---|---|
+| W6-01 | [Final Working Product](W6/final.md) | Một phần | Build và browser smoke đạt với dữ liệu mẫu. Cần demo trên bản tích hợp và xác nhận bàn giao. |
+| W6-02 | [Complete SDLC Artifact Repository](W6/index.md) | Một phần | Repo có chỉ mục 36 mục. Tập minh chứng thực thi còn thiếu ở các đầu mục được đánh dấu. |
+| W6-03 | [AI Skills Kit](W6/skills/README.md) | Có | Có sáu SKILL.md và ví dụ đầu vào, đầu ra theo vai trò. Review nhóm còn chờ. |
+| W6-04 | [Product Value Assessment](W6/value.md) | Chờ | Có cách đo. Cần số người tham gia, kết quả và so sánh với cách dùng hiện tại. |
+| W6-05 | [Final Presentation](W6/slides.md) | Có | Có bản trình bày 10 slide Markdown/Marp, lời dẫn và liên kết minh chứng. Chờ nhóm duyệt. |
+| W6-06 | [Team Retrospective](W6/retro.md) | Chờ | Có câu hỏi và đề xuất. Cần biên bản họp thật, người nhận việc và hạn kiểm tra. |

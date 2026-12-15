@@ -17,4 +17,8 @@ Chưa so token theo layer, chưa xác nhận liên kết trong chế độ Prese
 
 Node.js với DOM giả lập. Hai truy vấn “ăn” và “cà phê” trả Bếp Nhà và Góc Xanh. Hàm hiển thị tuyến tạo đường mô phỏng, quay lại xóa đường và giữ đúng điểm. Truy vấn xyz trả thông báo rỗng. Chưa kiểm tra thao tác trên trình duyệt, responsive, GPS, API hoặc website thật.
 
-Kiểm tra tiếp trên 390×844, 1024×768 và 1440×900. Bấm tìm, chọn thẻ, xem đường và quay lại. Kiểm tra tràn ngang, thứ tự Tab và trạng thái không có kết quả.
+## Kiểm tra prototype trên trình duyệt
+
+Lượt 25/12/2026 tại `67f9f84` chạy [Playwright](../../../tests/browser/prototype.spec.js) với Edge trên Windows. Cả ba viewport 390×844, 1024×768 và 1440×900 đều đạt luồng tìm “cà phê” bằng Enter → xem Góc Xanh → mở tuyến mẫu → quay lại chi tiết. Truy vấn `xyz` hiển thị trạng thái rỗng. Không thấy tràn ngang ở bước kiểm cuối của mỗi ca.
+
+Ca này bao phủ phần tìm/chi tiết và xem tuyến mô phỏng của TC-01-B. Các luồng còn lại, thứ tự Tab và Figma Present cần kiểm riêng.

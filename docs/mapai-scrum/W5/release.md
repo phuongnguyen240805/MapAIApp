@@ -11,6 +11,7 @@ Import frontend f082019, đưa source và công cụ SDLC vào repo đích, bổ
 
 ## Bản xem xét
 
-- US-03: bỏ qua gợi ý về muộn khi đổi hoặc xóa từ khóa (`2c1d498`).
-- US-03, US-05, US-06: thêm ba bài kiểm tra fixture cho search, route và lỗi AI (`5111efa`).
+- US-03: bỏ qua gợi ý về muộn khi đổi hoặc xóa từ khóa (`9e1bd25`).
+- US-03, US-05, US-06: thêm ba bài kiểm tra fixture cho search, route và lỗi AI (`17dc65b`).
+- US-07: đăng nhập quay lại URL bản đồ đã yêu cầu. Ca hồi quy, tìm kiếm đảo thứ tự và prototype đều chạy qua Playwright (`67f9f84`).
 - Lint exit 0 với bốn cảnh báo, 7/7 test và build đạt. Bản triển khai và UAT đang chờ xác nhận. Mốc đối chiếu trước thay đổi là `ab9dc8e`.

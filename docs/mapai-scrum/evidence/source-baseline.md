@@ -7,3 +7,9 @@
 - Nguồn README tham khảo cấu trúc: [Ví Khéo](https://github.com/Code-by-zynn205/vi-kheo-project); không lấy số liệu, nhóm, chức năng hoặc thành tích của dự án đó.
 - [Figma MapAI](https://www.figma.com/design/A1yooIiCWTR1llum18UrvB/MapAI-%E2%80%93-Giao-di%E1%BB%87n-React-Web?node-id=18-1688) mở được canvas qua trình duyệt. [Handoff](../W2/check.md) ghi bốn cụm màn hình quan sát được và các bước kiểm tiếp.
 - Các source documents từ bộ Discovery/kit là tài liệu đề xuất hoặc nguồn tham chiếu, không tự chứng minh nhóm đã phỏng vấn, nghiệm thu hay deploy.
+
+## Sắp xếp lịch sử MapAIApp
+
+Nhánh `main` trước lần này trỏ tới `de937c5`. Hai chuỗi độc lập của MapAIApp và MapAI_FE được hiển thị xen kẽ bằng ngày committer trong các bản sao commit nguồn. Ngày tác giả ở nguồn được giữ để đối chiếu tiến độ. Dãy commit sau lần nối hai lịch sử giữ thứ tự phụ thuộc.
+
+Theo chỉ định của chủ repo, bản sao của commit [d0fef2f](https://github.com/MapAI-Your-AI-Map/MapAI_FE/commit/d0fef2f836bc82a76541355bef4dae99b99aaed8) mang tác giả Đặng Ý (`DangY-0109`). Repo MapAI_FE vẫn lưu bản gốc mang tên Git `HungHQ` và tài khoản `MeoSuytGay`. Mỗi commit trên main tương ứng một commit trước lần sắp xếp. Các cây mã nguồn ứng dụng đều giữ nguyên.
