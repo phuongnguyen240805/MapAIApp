@@ -26,5 +26,6 @@ Mỗi lỗi ghi ID, TC, môi trường, bước tái hiện, kỳ vọng, thực
 
 | ID | Điều kiện kiểm lại | Kết quả |
 |---|---|---|
-| DEV-05 · TC-03-B | Tại ô tìm kiếm bản đồ, cho request A trả trễ hơn B, nhập lần lượt A rồi B cách nhau trên 1 giây | Kết quả đọc code baseline có thể ghi đè B bằng A. Sửa tại `2c1d498` bằng cleanup theo query. Build/lint đạt. Cần kiểm lại thứ tự kết quả trên browser và trạng thái Partial/Empty |
-| DEP-01 · W5-04 | HTTP GET trực tiếp `/trip-planner` ở URL demo dẫn trong Dot | 404 ngày 25/12/2026, trong khi `/` trả 200. Xác nhận dự án và SHA của deployment trước khi quyết định sửa fallback hay URL |
+| DEV-05 · TC-03-B | Tại ô tìm kiếm bản đồ, cho request A trả trễ hơn B, nhập lần lượt A rồi B | Sửa tại `f2fa3bb`. Kiểm lại trên Edge tại `b5ade94` đạt phần thứ tự trả về và xóa truy vấn. Trạng thái Partial/Empty còn chờ |
+| DEV-06 · TC-07-A | Mở `/map` khi chưa đăng nhập, gửi form hợp lệ | Ở `92d63b4` điều hướng rơi về trang chủ. Đã sửa tại `b5ade94`. Kiểm lại bằng fixture trên Edge quay về đúng URL có query |
+| DEP-01 · W5-04 | HTTP GET trực tiếp `/map`, `/login` và `/trip-planner` ở URL demo dẫn trong Dot | Cả ba trả 404 ngày 25/12/2026, trong khi `/` trả 200. Cần xác nhận dự án và SHA deployment để xác định nguyên nhân |

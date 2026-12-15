@@ -26,8 +26,8 @@ MapAI hướng tới việc giúp khách du lịch và người dân tìm, chọ
 |---|---|---|---|
 | W1 · Discover & Validate | [Discovery](docs/mapai-scrum/W1/discovery.md), [Persona](docs/mapai-scrum/sources/personas.md), [BA](docs/mapai-scrum/sources/BA.md) | mapai-po, mapai-ba | Tài liệu/giả thuyết có; cần validation thực |
 | W2 · Define & Design | [PRD](docs/mapai-scrum/W2/PRD.md), [Journey](docs/mapai-scrum/sources/journey-features.md), [Backlog](docs/mapai-scrum/sources/backlog.md), [Prototype](docs/mapai-scrum/W2/prototype.html), [Architecture](docs/mapai-scrum/W2/architecture.md) | mapai-ba, mapai-figma | Đã đối chiếu Figma tổng quan và schema tham chiếu; chờ PO |
-| W3 · Develop I | [Setup](docs/mapai-scrum/W3/setup.md), [Structure](docs/mapai-scrum/W3/structure.md), [API](docs/mapai-scrum/W3/api.md), [Review](docs/mapai-scrum/W3/review.md) | mapai-dev, mapai-scrum | Build PASS; lint không còn error; chưa xác minh DB và review mới |
-| W4 · Develop II | [Code](src/), [MVP](docs/mapai-scrum/W4/mvp.md), [Test cases](docs/mapai-scrum/W4/cases.md), [Test results](docs/mapai-scrum/W4/results.md) | mapai-dev, mapai-qa | 7 test đạt, gồm 4 unit và 3 kiểm tra với fixture |
+| W3 · Develop I | [Setup](docs/mapai-scrum/W3/setup.md), [Structure](docs/mapai-scrum/W3/structure.md), [API](docs/mapai-scrum/W3/api.md), [Review](docs/mapai-scrum/W3/review.md) | mapai-dev, mapai-scrum | Build và smoke trình duyệt với fixture đạt. Chờ xác minh DB và review nhóm |
+| W4 · Develop II | [Code](src/), [MVP](docs/mapai-scrum/W4/mvp.md), [Test cases](docs/mapai-scrum/W4/cases.md), [Test results](docs/mapai-scrum/W4/results.md) | mapai-dev, mapai-qa | 7 ca Node và 5 ca Playwright đạt. Chờ nghiệm thu với backend thật |
 | W5 · Verify & Release | [Test report](docs/mapai-scrum/W5/test-report.md), [Defect log](docs/mapai-scrum/W5/bugs.md), [UAT](docs/mapai-scrum/W5/uat.md), [Deployment](docs/mapai-scrum/W5/deploy.md), [Usage guide](docs/mapai-scrum/W5/guide.md) | mapai-qa, mapai-dev | Lint còn cảnh báo; chưa có UAT/deploy xác minh |
 | W6 · Validate & Showcase | [SDLC index](docs/mapai-scrum/README.md), [Value](docs/mapai-scrum/W6/value.md), [Bản trình bày](docs/mapai-scrum/W6/slides.md), [Retro](docs/mapai-scrum/W6/retro.md) | mapai-scrum, mapai-po | Có 10 slide và sáu skill; chờ nhóm nghiệm thu và đo giá trị |
 
@@ -60,7 +60,7 @@ npm run lint
 npm run preview
 ```
 
-Lượt kiểm tra tại `5111efa` đạt `npm ci`, `npm run build` và 7/7 test (4 unit, 3 fixture). Lint exit 0 với 4 cảnh báo. Xem [báo cáo QA](docs/mapai-scrum/W5/test-report.md). Tích hợp với backend thật, UAT và SHA triển khai đang chờ xác nhận.
+Lượt kiểm tra tại `b5ade94` đạt build, 7/7 test Node và 5/5 test Playwright. Lint exit 0 với 4 cảnh báo. [Cách chạy kiểm thử trình duyệt](docs/mapai-scrum/W4/results.md#kiểm-thử-trình-duyệt-tại-b5ade94) · [Báo cáo QA](docs/mapai-scrum/W5/test-report.md). Tích hợp với backend thật, UAT và SHA triển khai đang chờ xác nhận.
 
 ## 5. Cấu trúc
 
@@ -103,4 +103,4 @@ Nhóm 4 người đề xuất PO/BA; FE/UX; API/DevOps; QA/SM. Nếu 3, chia cô
 - [Nguồn code và lịch sử gốc](https://github.com/MapAI-Your-AI-Map/MapAI_FE)
 - [Quy trình đóng góp](CONTRIBUTING.md)
 
-*Các commit import và tài liệu mới ghi ngày thực hiện; không đại diện cho lịch sử phát triển từ tháng 10.*
+*Ngày Git của 58 commit được đặt lại từ 20/10 đến 15/12/2026. Báo cáo QA ghi ngày thực hiện kiểm thử là 25/12/2026.* [Lịch 58 commit](docs/mapai-scrum/evidence/main-commit-schedule.md) [Nhật ký sắp xếp lịch sử](docs/mapai-scrum/evidence/source-baseline.md#sắp-xếp-lịch-sử-mapaiapp)
