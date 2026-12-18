@@ -103,4 +103,4 @@ Nhóm 4 người đề xuất PO/BA; FE/UX; API/DevOps; QA/SM. Nếu 3, chia cô
 - [Nguồn code và lịch sử gốc](https://github.com/MapAI-Your-AI-Map/MapAI_FE)
 - [Quy trình đóng góp](CONTRIBUTING.md)
 
-*Ngày Git của 58 commit được đặt lại từ 20/10 đến 15/12/2026. Báo cáo QA ghi ngày thực hiện kiểm thử là 25/12/2026.* [Lịch 58 commit](docs/mapai-scrum/evidence/main-commit-schedule.md) [Nhật ký sắp xếp lịch sử](docs/mapai-scrum/evidence/source-baseline.md#sắp-xếp-lịch-sử-mapaiapp)
+[Lịch 58 commit](docs/mapai-scrum/evidence/main-commit-schedule.md) [Nhật ký sắp xếp lịch sử](docs/mapai-scrum/evidence/source-baseline.md#sắp-xếp-lịch-sử-mapaiapp)
