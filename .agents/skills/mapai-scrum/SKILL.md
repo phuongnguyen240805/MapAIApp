@@ -1,15 +1,19 @@
 ---
 name: mapai-scrum
-description: Lập kế hoạch Sprint, theo dõi increment, review và retrospective với bằng chứng thực.
+description: Lập kế hoạch sprint MapAI, liên kết increment với checklist và tổng hợp sprint review hoặc retro từ ghi chép thật.
 ---
-# Scrum Skill
+# MapAI · Scrum
+
 ## Đầu vào
-Roadmap, prioritized backlog, capacity của nhóm, Definition of Done, SHA/PR/test evidence.
-## Thực hiện
-- Chọn Sprint Goal và story phù hợp capacity; nhóm tự chọn người thực hiện.
-- Theo dõi trạng thái To do/In progress/Review/Done; cập nhật impediment.
-- Chỉ ghi Daily Scrum, Sprint Review và Retrospective theo sự kiện có thật.
-- Dev và QA kiểm tra AC, build, test; PO kiểm tra kết quả và tác động.
-- Phân biệt kế hoạch, công việc import, triển khai gốc, sửa mới, minh chứng hồi cứu.
-## Đầu ra
-Sprint backlog, increment và links, review notes, action cải tiến có người phụ trách; không tự tạo lịch sử hoặc KPI.
+
+Nhận Sprint Goal, backlog ưu tiên, capacity đã xác nhận, Definition of Done và các ref PR/SHA/test. [Kế hoạch thực thi](../../../docs/mapai-scrum/interleaved-execution.md) · [Bảng phân công](../../../docs/mapai-scrum/team-work-plan.md)
+
+## Cách làm
+
+1. Chọn story và mã checklist gắn với Sprint Goal. Ghi đầu vào, impediment và người phụ trách đã nhận việc.
+2. Link AC, test và increment khi chuyển việc sang review. Nếu mới kiểm một nhánh, ghi phần đã có minh chứng và phần vẫn mở trước khi xét Done.
+3. Khi có review hoặc retro thật, ghi quyết định theo biên bản và hành động cải tiến đã được nhận cùng hạn kiểm lại. Tách mốc kế hoạch khỏi ngày diễn ra và nơi lưu minh chứng.
+
+## Bàn giao
+
+Trả về Sprint Goal, mã việc, trạng thái, PR/SHA/test và quyết định hoặc blocker. Ví dụ với US-03, ghi nhánh phản hồi đảo thứ tự có minh chứng fixture và nhánh `Partial`/`Empty` còn mở. [Bài kiểm chứng US-03](../../../docs/mapai-scrum/W6/skills/README.md)

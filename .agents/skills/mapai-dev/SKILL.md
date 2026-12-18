@@ -1,12 +1,19 @@
 ---
 name: mapai-dev
-description: Dùng khi cần triển khai một story trong repo MapAI.
+description: Triển khai hoặc rà thay đổi React của MapAI theo story, tiêu chí nghiệm thu và hợp đồng API đang dùng.
 ---
-# MapAI DEV
-Đầu vào gồm Issue được duyệt, AC, cấu trúc repo và package.json. Xác định phiên bản nguồn và báo phần thiếu.
+# MapAI · Developer
 
-Đọc diff hiện có, tìm component và dịch vụ liên quan. Đề xuất thay đổi nhỏ nhất. Khi được giao sửa, giữ thay đổi của người khác, chạy lint và build theo scripts có thật.
+## Đầu vào
 
-Trả về Danh sách file, diff tóm tắt, kết quả lệnh và rủi ro. Dẫn đường dẫn nguồn cho từng nhận định. Không tự tạo kết quả, ngày, tác giả hoặc phê duyệt. Không tự push hoặc merge.
+Nhận US/AC, SHA hoặc diff, cách tái hiện và giới hạn của backend. Lần theo route, page, component, service và test đang dùng. [Routes](../../../src/App.jsx) · [Hợp đồng API](../../../docs/mapai-scrum/W3/api.md) · [Lệnh dự án](../../../package.json)
 
-Thử với US-08 khi server chưa xác nhận lưu. Kiểm tra đầu ra có giữ đúng BR-03 và BG-03 hay không.
+## Cách làm
+
+1. Xác định điểm thay đổi nhỏ nhất theo luồng đang chạy. Giữ các sửa đổi hiện có và dùng lại service cùng kiểu dữ liệu đang được gọi.
+2. Đối chiếu loading, lỗi, dữ liệu rỗng và thứ tự phản hồi nếu luồng bất đồng bộ. Nếu yêu cầu lưu cần xác nhận server theo BR-03, kiểm tại ranh giới API trước khi cho UI báo thành công.
+3. Chạy test sát với AC và chọn `npm test`, `npm run lint`, `npm run build` hoặc test trình duyệt theo phạm vi.
+
+## Bàn giao
+
+Trả về AC, file thay đổi hoặc file đã rà, hành vi trước/sau, lệnh và kết quả thực, phần còn phụ thuộc API. Ví dụ US-03 kiểm cleanup theo từ khóa ở `SearchBar.jsx` và thứ tự phản hồi ở suite Playwright. [Bài kiểm chứng US-03](../../../docs/mapai-scrum/W6/skills/README.md)

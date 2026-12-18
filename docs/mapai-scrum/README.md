@@ -65,7 +65,7 @@ Rà soát trên `main` tại `ec6bf90` và cập nhật sau lượt kiểm thử
 |---|---|---|---|
 | W6-01 | [Final Working Product](W6/final.md) | Một phần | Build và browser smoke đạt với dữ liệu mẫu. Cần demo trên bản tích hợp và xác nhận bàn giao. |
 | W6-02 | [Complete SDLC Artifact Repository](W6/index.md) | Một phần | Repo có chỉ mục 36 mục. Tập minh chứng thực thi còn thiếu ở các đầu mục được đánh dấu. |
-| W6-03 | [AI Skills Kit](W6/skills/README.md) | Có | Có sáu SKILL.md và ví dụ đầu vào, đầu ra theo vai trò. Review nhóm còn chờ. |
+| W6-03 | [AI Skills Kit](W6/skills/README.md) | Có | Có bốn skill theo đề cương và hai skill Figma, Scrum. Bài US-03 ghi đầu vào, đầu ra và điểm để kiểm lại theo từng vai trò. Review độc lập của nhóm còn chờ. |
 | W6-04 | [Product Value Assessment](W6/value.md) | Chờ | Có cách đo. Cần số người tham gia, kết quả và so sánh với cách dùng hiện tại. |
 | W6-05 | [Final Presentation](W6/slides.md) | Có | Có bản trình bày 10 slide Markdown/Marp, lời dẫn và liên kết minh chứng. Chờ nhóm duyệt. |
 | W6-06 | [Team Retrospective](W6/retro.md) | Chờ | Có câu hỏi và đề xuất. Cần biên bản họp thật, người nhận việc và hạn kiểm tra. |
