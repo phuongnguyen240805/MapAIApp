@@ -18,9 +18,9 @@ style: |
 
 Đề tài Quản lý dự án Agile/Scrum · VKU
 
-Giai đoạn đối chiếu 20/10–15/12/2026
+Rà soát bàn giao · 26/12/2026
 
-<!-- Mở đầu trong 30 giây. Giới thiệu bốn vai trò nhóm đã xác nhận trước buổi trình bày. -->
+<!-- 0:00–0:30. Giới thiệu những người trực tiếp thực hiện và phạm vi bản demo. Tổng thời lượng đề xuất 8 phút. -->
 
 ---
 
@@ -32,7 +32,7 @@ Giai đoạn đối chiếu 20/10–15/12/2026
 
 [Discovery và kế hoạch kiểm chứng](../W1/discovery.md)
 
-<!-- Nêu ví dụ khách tìm chỗ ăn tối gần nơi ở. Trình bày ba cơ hội trong backlog và vì sao ưu tiên việc đổi ứng dụng. -->
+<!-- 0:30–1:10. Nêu ví dụ khách tìm chỗ ăn tối gần chỗ ở. O1 là giả thuyết ưu tiên, đang chờ lượt kiểm chứng với P1. -->
 
 ---
 
@@ -44,7 +44,7 @@ Yêu cầu ưu tiên gồm bản đồ, tìm kiếm, chi tiết, chat, chỉ đ�
 
 [PRD](../W2/PRD.md) · [Journey](../sources/journey-features.md) · [Backlog và tiêu chí nghiệm thu](../sources/backlog.md)
 
-<!-- Nêu US-03 và TC-03-B làm ví dụ về tiêu chí lỗi. Nếu giảng viên hỏi Trip Planner, mở bằng chứng commit repo tham chiếu từ slide lịch sử. -->
+<!-- 1:10–1:50. Nêu FR02, US-03 và TC-03-B để minh họa truy vết. Trip Planner có trong repo tham chiếu và nằm ngoài snapshot frontend trình bày. -->
 
 ---
 
@@ -57,7 +57,7 @@ Yêu cầu ưu tiên gồm bản đồ, tìm kiếm, chi tiết, chat, chỉ đ�
 
 [Đối chiếu frame, mã React và tiêu chí kiểm](../W2/check.md)
 
-<!-- Mở Figma node 18:1688. Đo màu, token và prototype transition vẫn cần lượt review chi tiết. -->
+<!-- 1:50–2:30. Mở Figma node 18:1688 nếu có quyền. Khi trình bày dùng cụm Web - Bản đồ để chỉ ra MapPage, SearchBar và DirectionsPanel. -->
 
 ---
 
@@ -69,68 +69,70 @@ Client gửi tìm kiếm, định tuyến và hội thoại tới API. Schema th
 
 [Kiến trúc và dữ liệu](../W2/architecture.md) · [Đường dẫn API](../W3/api.md)
 
-<!-- Giải thích một request tìm kiếm đi từ ô nhập, qua service tới endpoint. Đọc schema tĩnh ở SHA 88f4b63. -->
+<!-- 2:30–3:10. Lần theo SearchBar → searchLocations → GET /map/search. Schema tham chiếu ở 88f4b63 cần đối chiếu với backend đang chạy. -->
 
 ---
 
 # Demo tìm, xem chi tiết và mở đường
 
-1. Mở bản đồ và đăng nhập bằng tài khoản thử khi có backend.
-2. Tìm một địa điểm, mở thẻ và kiểm tra dữ liệu đang hiển thị.
-3. Chọn chỉ đường và nhập điểm đầu. Chuẩn bị nhánh từ chối GPS để minh họa việc nhập tay.
+1. Trên bản tích hợp, mở `/map` và đăng nhập bằng tài khoản thử.
+2. Tìm `cà phê`, chọn kết quả và kiểm tra ghim cùng chi tiết.
+3. Chọn chỉ đường, từ chối GPS và nhập điểm đầu thủ công.
 
-Nếu môi trường chạy chưa sẵn sàng, dùng [prototype dữ liệu mẫu](../W2/prototype.html) với từ khóa “cà phê”. [Hướng dẫn demo](../W5/guide.md).
+**Phương án đã chạy thử:** Prototype dữ liệu mẫu `cà phê` → `Góc Xanh` → mở tuyến → tìm `xyz` để xem trạng thái rỗng.
 
-<!-- Người demo kiểm môi trường trước buổi trình bày. Gọi rõ prototype dùng dữ liệu mẫu và sơ đồ mô phỏng. -->
+[Kịch bản demo và điều kiện bàn giao](final.md) · [Prototype](../W2/prototype.html)
+
+<!-- 3:10–5:10. Dùng bản tích hợp khi có FE/BE SHA và tài khoản thử. Lần kiểm URL tham chiếu trả 404 ở /map, nên chuẩn bị prototype mở cục bộ. -->
 
 ---
 
-# Hồ sơ Git xác định rõ từng nguồn
+# Mỗi nguồn cung cấp một loại minh chứng
 
 | Nguồn | Minh chứng |
 |---|---|
-| MapAI_FE | 28 commit gốc từ tháng 3–4/2026, cây code nguồn trùng với cây import ban đầu |
-| MapAi_test | 41 commit trong kỳ, có các mốc online/offline, bản đồ và Trip Planner |
-| MapAIApp | 19 commit trong baseline main, cộng các thay đổi hồi cứu và sửa mới trên nhánh đối chiếu |
+| MapAI_FE | Snapshot frontend nguồn tại `f082019` |
+| MapAi_test | Mốc kỹ thuật tham chiếu, gồm API và các nhánh mở rộng |
+| MapAIApp | Mã demo, tiêu chí VKU, test và bằng chứng bàn giao |
 
-[Mốc tháng 10–12 và commit gốc](../evidence/review-window.md)
+[Chỉ mục hồ sơ SDLC](index.md) · [Đối chiếu nguồn và SHA](../evidence/source-baseline.md)
 
-<!-- Giải thích vì sao tháng 10 trống ở các ref đã kiểm tra. Chỉ dùng SHA và ngày thật khi nói về tiến độ. -->
+<!-- 5:10–5:45. Mở dòng W6-02 và lần theo một yêu cầu từ BG tới TC. Nêu rõ bản nguồn nào được dùng để xác minh mỗi kết quả. -->
 
 ---
 
-# Bảy test tự động đạt
+# Build đạt và có minh chứng fixture
 
-- **4 ca unit** cho email, tên và hành vi kiểm mật khẩu ở frontend.
-- **3 ca fixture** cho truy vấn tiếng Việt, payload định tuyến và nhánh lỗi.
-- **Build đạt**, lint không có error, còn 4 cảnh báo đã ghi.
+- **7/7 test Node** cho validator và API client giả lập.
+- **4/5 ca Playwright trong lượt rà W6**, gồm ba viewport prototype và đăng nhập về đúng `/map`.
+- **TC-03-B đạt khi chạy riêng** sau timeout trong lượt rà W6.
 
-Tích hợp với máy chủ thật, UAT và SHA bản triển khai cần được xác nhận.
+URL tham chiếu mở trang chủ. `/map` và `/login` trả `404` khi truy cập trực tiếp.
 
-[Báo cáo kiểm thử](../W5/test-report.md) · [Kết quả truy cập demo](../W5/deploy.md)
+[Kết quả chạy lại và giới hạn](final.md) · [Kết quả HTTP](../W5/deploy.md)
 
-<!-- Nêu ranh giới của fixture từ service qua HTTP client đến fetch giả lập. Khi được hỏi, mở test và bảng 20 ca AC. -->
+<!-- 5:45–6:30. Phân biệt test fixture, test tích hợp và UAT. Mở bảng 20 ca AC nếu cần làm rõ nhánh còn thiếu. -->
 
 ---
 
 # Scrum và AI dùng chung bằng chứng
 
-**PO/BA** định mục tiêu và Story. **FE/UX** nối thiết kế với giao diện. **API/DevOps** kiểm contract và môi trường. **QA/SM** quản lý kiểm thử, review và hoạt động Sprint.
+**US-03** nối mục tiêu giảm đổi ứng dụng với ô tìm kiếm, trạng thái gợi ý và ca phản hồi đảo thứ tự.
 
-Mỗi vai trò có chín đầu việc trong bảng 36 tiêu chí. Sáu skill dùng chung PRD, node Figma, mã nguồn và mã TC.
+**PO/BA** chốt câu hỏi và AC. **Figma/Dev** đối chiếu frame, component và service. **QA/Scrum** ghi coverage và công việc còn mở.
 
-[Kế hoạch nhóm](../interleaved-execution.md) · [Ví dụ đầu vào và đầu ra của từng skill](skills/README.md)
+[Bài kiểm chứng sáu AI Skill](skills/README.md) · [Kế hoạch nhóm](../interleaved-execution.md)
 
-<!-- Giao cho từng thành viên trình bày phần họ trực tiếp làm và chọn một đầu ra để mở. -->
+<!-- 6:30–7:10. Cho xem bảng đầu vào và đầu ra US-03. Mỗi người trình bày phần đã trực tiếp thực hiện. -->
 
 ---
 
-# Đo được người dùng có tìm và mở đúng tuyến
+# Tiếp theo là đo giá trị với người dùng
 
-- Tỷ lệ tự hoàn thành = số lượt tìm đúng và mở đúng tuyến / tổng lượt hợp lệ.
-- So sánh thời gian và số lần chuyển công cụ giữa MapAI và cách người dùng quen dùng.
-- Tổng hợp quan sát UAT, chốt thay đổi với PO và ghi hành động retro có người phụ trách.
+- So MapAI với cách P1 thường dùng bằng tỷ lệ tự mở đúng tuyến, thời gian và số lần đổi ứng dụng.
+- Cần bản tích hợp trước khi thu kết quả người dùng và chốt phạm vi FR07.
+- Nhóm sẽ chốt hành động cải tiến tại retro và lưu quyết định kèm người nhận việc.
 
-[Kế hoạch đo giá trị](value.md) · [Kịch bản UAT](../W5/uat.md) · [Checklist 36 đầu ra](../README.md)
+[Kế hoạch đo giá trị](value.md) · [Chuẩn bị retro](retro.md) · [Checklist](../README.md)
 
-<!-- Kết thúc với dữ liệu còn thiếu. Nhóm chưa có mẫu số xác thực để kết luận về tác động sản phẩm. -->
+<!-- 7:10–8:00. Hỏi PO về phạm vi bàn giao và điều kiện chạy UAT. Số đo người dùng và nhận xét tại retro còn chờ nhóm. -->

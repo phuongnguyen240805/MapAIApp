@@ -51,3 +51,5 @@ Ghi SHA, môi trường, thiết bị, ngày và người kiểm tra trước m�
 ## Lượt kiểm tra tại 564a9ce
 
 Có 4/20 TC đã kiểm một phần, 1/20 bị chặn bởi môi trường và 15/20 chưa chạy. Bộ kiểm tự động đạt 7/7 ca Node và 5/5 ca trình duyệt. Xem [phạm vi fixture và cách chạy](../W4/results.md#kiểm-thử-trình-duyệt-tại-564a9ce).
+
+Lần rà ngày 26/12/2026 có kết quả build, test và các lượt chạy lại TC-03-B tại [báo cáo bàn giao tuần 6](../W6/final.md). Hai báo cáo ghi kết quả theo từng lượt kiểm tra và cùng giới hạn về môi trường tích hợp.

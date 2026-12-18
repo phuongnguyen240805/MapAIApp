@@ -17,3 +17,14 @@ Nhận mã US/AC/TC, SHA, môi trường, trạng thái đăng nhập và dữ l
 ## Bàn giao
 
 Trả về TC/AC, điều kiện thử, lệnh, kỳ vọng, thực tế, trạng thái, minh chứng và kiểm tra còn thiếu. Ví dụ TC-03-B dùng hai truy vấn mô phỏng trả đảo thứ tự để kiểm kết quả cũ có ghi đè UI hay không. [Bài kiểm chứng US-03](../../../docs/mapai-scrum/W6/skills/README.md)
+
+## Chọn ca và môi trường MapAI
+
+| Câu hỏi | Ca có sẵn | Điều kiện cần cho phần còn lại |
+|---|---|---|
+| Từ khóa tiếng Việt và dữ liệu định tuyến có đến đúng API client? | `npm test` kiểm `/map/search` với `cà phê & bánh`, payload tuyến và lỗi 503 ở tuyến/AI. [Test API](../../../tests/map-api.test.js) | FE/BE SHA và dữ liệu tích hợp để xác nhận end-to-end qua mạng. |
+| Đổi từ khóa hoặc đăng nhập có mất ngữ cảnh? | `npm run test:browser -- tests/browser/map.spec.js --workers=1` giữ response cũ của TC-03-B, kiểm xóa kết quả, và kiểm TC-07 trở về URL có query sau đăng nhập fixture. [Test bản đồ](../../../tests/browser/map.spec.js) | Kiểm thêm `Partial`/`Empty`, `canonicalId` và những nhánh tài khoản còn lại trên môi trường phù hợp. |
+| Demo ở ba viewport có đi được tìm → tuyến → quay lại? | `npm run test:browser -- tests/browser/prototype.spec.js --workers=1` chạy `cà phê` → `Góc Xanh` và `xyz` trên prototype. [Test prototype](../../../tests/browser/prototype.spec.js) | Khi nghiệm thu React, kiểm cả bàn phím, GPS bị từ chối và tuyến trên URL bàn giao. |
+| Lưu có đúng người và đúng địa điểm? | TC-08-A/B trong kế hoạch. [Ca nghiệm thu](../../../docs/mapai-scrum/W4/cases.md#tc-08-a) | Backend có lưu, hai tài khoản fixture và thao tác qua Guest, ACK, tải lại, bỏ lưu. Ghi blocker khi FR07 còn ngoài snapshot. |
+
+Nếu test không ổn định, giữ kết quả từng lượt và trace. Với timeout ở gợi ý, ghi truy vấn đã gửi, trạng thái response, điều hướng giữa chừng và kết quả kỳ vọng. Với timeout ở khởi động Vite, ghi `Blocked` trước khi thực thi ca. [Ví dụ báo cáo tuần 6](../../../docs/mapai-scrum/W6/final.md)

@@ -1,6 +1,6 @@
 # MapAI · Theo dõi 36 đầu ra VKU
 
-Rà soát trên `main` tại `ec6bf90` và cập nhật sau lượt kiểm thử `564a9ce` ngày 25/12/2026. [Đề cương](https://claude.ai/artifact/P4n5zVN9U6prFjyUQzEd36#week-2) · [Bằng chứng Git 20/10–15/12](evidence/review-window.md) · [Phân công nhóm](team-work-plan.md) · [Audit trước đó](evidence/coverage-2026-12-25.md).
+Rà soát trên `main` tại `ec6bf90`, cập nhật kiểm thử ngày 25/12/2026 và đối chiếu thêm đầu ra tuần 6 ngày 26/12/2026. [Đề cương](https://claude.ai/artifact/P4n5zVN9U6prFjyUQzEd36#week-2) · [Bằng chứng Git 20/10–15/12](evidence/review-window.md) · [Phân công nhóm](team-work-plan.md) · [Audit trước đó](evidence/coverage-2026-12-25.md).
 
 **19 có minh chứng cho đầu ra, 14 có minh chứng một phần, 3 chờ dữ liệu thực tế.** Trạng thái mô tả bằng chứng trong repo. Các quyết định nghiệm thu thuộc nhóm và giảng viên.
 
@@ -63,9 +63,9 @@ Rà soát trên `main` tại `ec6bf90` và cập nhật sau lượt kiểm thử
 
 | Mã | Đầu ra | Minh chứng | Đã có và phần cần bổ sung |
 |---|---|---|---|
-| W6-01 | [Final Working Product](W6/final.md) | Một phần | Build và browser smoke đạt với dữ liệu mẫu. Cần demo trên bản tích hợp và xác nhận bàn giao. |
-| W6-02 | [Complete SDLC Artifact Repository](W6/index.md) | Một phần | Repo có chỉ mục 36 mục. Tập minh chứng thực thi còn thiếu ở các đầu mục được đánh dấu. |
+| W6-01 | [Final Working Product](W6/final.md) | Một phần | Có bản FE build được, kịch bản demo và test fixture. TC-03-B đạt khi chạy riêng sau một lượt timeout. Bản tích hợp và xác nhận bàn giao còn chờ. |
+| W6-02 | [Complete SDLC Artifact Repository](W6/index.md) | Một phần | Có đường dẫn theo sáu giai đoạn và ba ví dụ truy vết BG → TC. Cần quyền xem tài liệu ngoài repo và minh chứng thực thi ở các đầu mục còn thiếu. |
 | W6-03 | [AI Skills Kit](W6/skills/README.md) | Có | Có bốn skill theo đề cương và hai skill Figma, Scrum. Bài US-03 ghi đầu vào, đầu ra và điểm để kiểm lại theo từng vai trò. Review độc lập của nhóm còn chờ. |
-| W6-04 | [Product Value Assessment](W6/value.md) | Chờ | Có cách đo. Cần số người tham gia, kết quả và so sánh với cách dùng hiện tại. |
-| W6-05 | [Final Presentation](W6/slides.md) | Có | Có bản trình bày 10 slide Markdown/Marp, lời dẫn và liên kết minh chứng. Chờ nhóm duyệt. |
-| W6-06 | [Team Retrospective](W6/retro.md) | Chờ | Có câu hỏi và đề xuất. Cần biên bản họp thật, người nhận việc và hạn kiểm tra. |
+| W6-04 | [Product Value Assessment](W6/value.md) | Chờ | Có bài so sánh với công cụ quen dùng, phiếu ghi và bốn nhóm chỉ số theo BG-01–04. Cần lượt thử thật và số đo của cả hai công cụ. |
+| W6-05 | [Final Presentation](W6/slides.md) | Có | Có 10 slide Marp, lời dẫn 8 phút, phương án demo dự phòng và kết quả QA cập nhật. Nhóm cần duyệt và chạy thử phần trình bày. |
+| W6-06 | [Team Retrospective](W6/retro.md) | Chờ | Có bốn quan sát dẫn minh chứng, đề xuất cải tiến và khung biên bản. Cần cuộc họp, quyết định, người nhận việc và hạn kiểm lại. |

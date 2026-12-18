@@ -16,3 +16,16 @@ Kiểm tra HTTPS, truy cập trực tiếp và tải lại /trip-planner nếu �
 | [Truy cập trực tiếp Trip Planner](https://mapai-test.phupc-23ite.workers.dev/trip-planner) | 404 |
 
 Đã kiểm tra qua HTTPS. Chưa xác định SHA đang deploy, backend và route thuộc baseline MapAIApp. Điều kiện bàn giao là ghi URL + SHA đúng bản, sau đó kiểm tải lại `/map`, tài khoản demo và luồng tìm → xem → mở đường. Chỉ áp dụng Trip Planner khi phát hành bản có route này.
+
+## Kiểm tra lại ngày 26/12/2026
+
+Lúc 07:57 (UTC+7) dùng `curl` gửi GET qua HTTPS, theo redirect và ghi mã cuối. Bốn đường dẫn giữ nguyên URL sau kiểm tra.
+
+| Đường dẫn tại `mapai-test.phupc-23ite.workers.dev` | Mã HTTP |
+|---|---:|
+| `/` | 200 |
+| `/map` | 404 |
+| `/login` | 404 |
+| `/trip-planner` | 404 |
+
+Bản tham chiếu chưa qua điều kiện truy cập trực tiếp `/map` và `/login`. Cần xác nhận SHA triển khai và kiểm fallback của SPA trên URL bàn giao. [Kịch bản bàn giao W6](../W6/final.md)

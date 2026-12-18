@@ -20,3 +20,13 @@ description: Đối chiếu frame Figma với React MapAI và bàn giao sai khá
 ## Bàn giao
 
 Ghi SCR/US, frame, viewport, trạng thái, sai khác, AC và mục cần xác nhận. Ví dụ với SCR-02 của US-03, nối cụm Web - Bản đồ với `MapPage` và `SearchBar`. Ghi riêng phần đo token theo layer. [Bài kiểm chứng US-03](../../../docs/mapai-scrum/W6/skills/README.md)
+
+## Handoff theo màn hình MapAI
+
+| Màn hình cần review | Đối chiếu React | Trạng thái cần ghi |
+|---|---|---|
+| SCR-02/03 · Bản đồ, tìm và chi tiết | [MapPage](../../../src/pages/MapPage.jsx) · [SearchBar](../../../src/components/SearchBar.jsx) · [PlaceDetailPanel](../../../src/components/PlaceDetailPanel.jsx) | Loading, gợi ý, rỗng, lỗi, focus và thẻ chi tiết có nhãn nguồn. Ghi riêng trạng thái chỉ có trong thiết kế và trạng thái đã thấy trên code chạy. |
+| SCR-04 · Chỉ đường | [DirectionsPanel](../../../src/components/DirectionsPanel.jsx) · [MapLibreView](../../../src/components/MapLibreView.jsx) | Điểm đầu nhập tay khi từ chối GPS, điểm đích đã chọn, phương tiện, tuyến tải lỗi và khả năng thao tác trên mobile. |
+| SCR-05/06 · Tài khoản | [Login](../../../src/pages/Login.jsx) · [Register](../../../src/pages/Register.jsx) | Nhãn trường, thông báo lỗi, thứ tự Tab và quay về URL yêu cầu sau đăng nhập. Đối chiếu với TC-07 trước khi bàn giao. |
+
+Một dòng bàn giao gồm node ID chi tiết, đường dẫn React, viewport, trạng thái, quan sát, sai khác và AC để QA kiểm. Ví dụ FR05 cần input điểm đầu còn dùng được sau khi từ chối GPS ở `390×844`. Nếu dữ liệu nguồn chỉ cho xem canvas, gắn trạng thái `Đã xem bố cục` và để mục token/Present chờ lượt có quyền xem layer.
