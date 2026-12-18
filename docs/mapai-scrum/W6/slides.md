@@ -20,6 +20,8 @@ style: |
 
 Rà soát bàn giao · 26/12/2026
 
+[Lời dẫn chi tiết và hỏi đáp](presenter-guide.md)
+
 <!-- 0:00–0:30. Giới thiệu những người trực tiếp thực hiện và phạm vi bản demo. Tổng thời lượng đề xuất 8 phút. -->
 
 ---

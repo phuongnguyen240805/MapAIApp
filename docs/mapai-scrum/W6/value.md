@@ -25,3 +25,38 @@ MapAI có giúp khách tự túc lần đầu đến Đà Nẵng (`P1`) tự tì
 | Chờ dữ liệu | — | — | — | — | — | — |
 
 Sau khi có dữ liệu cả hai công cụ, báo chênh lệch tỷ lệ hoàn thành theo điểm phần trăm, chênh lệch trung vị theo giây và số lần đổi công cụ. Nếu không đủ lượt để so, ghi số dữ liệu thực có và quyết định của PO về lượt thử tiếp theo. [Mục tiêu BG](../sources/BA.md) · [Kịch bản UAT](../W5/uat.md)
+
+## Kịch bản điều phối và cách phân thứ tự
+
+Chuẩn bị hai đề bài tương đương trước lúc gặp người thử. Cả hai đề bài đều yêu cầu tìm một quán cà phê trong vùng được chỉ từ một điểm chỗ ở công khai, xem thông tin và mở tuyến đi bộ. Chọn vùng A và B có độ khó tương đương về số lựa chọn và độ rõ của thông tin. Ghi sẵn điểm xuất phát, giới hạn khu vực, điều kiện đúng đích và thời gian tối đa vào phiếu điều phối. Người thử tự chọn nơi phù hợp theo tiêu chí.
+
+| Thứ tự phân luân phiên | Lượt 1 | Lượt 2 |
+|---|---|---|
+| Nhóm thứ tự 1 | MapAI, đề A | Công cụ quen dùng, đề B |
+| Nhóm thứ tự 2 | Công cụ quen dùng, đề A | MapAI, đề B |
+| Nhóm thứ tự 3 | MapAI, đề B | Công cụ quen dùng, đề A |
+| Nhóm thứ tự 4 | Công cụ quen dùng, đề B | MapAI, đề A |
+
+1. **Trước phiên.** Gán mã ẩn danh, ghi P1 đủ điều kiện, thiết bị/viewport, cách tìm quen dùng, chính sách GPS và bản MapAI. Nếu cần đăng nhập chuẩn bị trước thao tác, ghi riêng đến thời điểm người thử sẵn sàng để cả hai công cụ có cùng cách tính giờ. Nếu muốn đo cả ma sát đăng nhập, làm một phép đo riêng và định nghĩa điểm bắt đầu trước.
+2. **Đọc đề trung lập.** Yêu cầu “Hãy tìm một quán phù hợp ở khu vực được giao, xem thông tin rồi mở tuyến đi bộ từ điểm bắt đầu đã cho”. Không tiết lộ vị trí nút. Nếu người thử yêu cầu trợ giúp, ghi đúng nội dung gợi ý và thời điểm rồi đánh dấu hoàn thành có trợ giúp nếu sau đó mở đúng tuyến.
+3. **Bấm giờ và ghi sự kiện.** Bắt đầu sau khi đề bài được đọc xong. Ghi lúc tìm được kết quả, mở chi tiết, nhập lại điểm đã chọn, đổi ứng dụng, bị kẹt, nhận trợ giúp và mở đúng tuyến. Một lượt được tự hoàn thành khi điểm đầu, đích và phương tiện đều đúng mà không có gợi ý của người điều phối.
+4. **Xử lý sự cố.** Người thử hết giờ, chọn sai, hoặc dừng vì giao diện vẫn là lượt không tự hoàn thành. Nếu buổi thử bị gián đoạn do sự cố ngoài kịch bản như thiết bị của nhóm mất nguồn, ghi mã loại trừ, giải thích và số lượt bị loại. Nếu lỗi chính URL, đăng nhập hoặc API trong tác vụ, ghi lỗi sản phẩm và giữ trong kết quả theo quy tắc đã thống nhất.
+5. **Hỏi sau khi làm.** Hỏi bước nào làm họ dừng, có phải nhập lại thông tin gì và vì sao đã tin hoặc chưa tin địa điểm. Ghi nhận câu trả lời ẩn danh, cùng hành vi quan sát để phân biệt ý kiến và kết quả đo.
+
+## Từ phiếu quan sát đến báo cáo cho PO
+
+| Chỉ số | Định nghĩa để các lượt dùng chung | Báo cáo theo công cụ |
+|---|---|---|
+| Tỷ lệ tự hoàn thành | `lượt đúng tuyến, không trợ giúp / lượt hợp lệ × 100%` | Ghi cả tử số, mẫu số, số người tham gia và số lượt không hoàn thành. So chênh lệch theo điểm phần trăm. |
+| Thời gian mở tuyến | Từ điểm bắt đầu quy ước tới lúc mở đúng tuyến, tính giây. | Trung vị trên lượt hoàn thành, kèm `n`. Báo nhóm tự hoàn thành riêng nếu có trợ giúp ở một số lượt. |
+| Chuyển công cụ | Mỗi lần người thử rời công cụ hiện dùng sang công cụ khác để tiếp tục hoàn thành đề bài. | Tổng và trung vị theo lượt, kèm lý do chuyển ở bước nào. |
+| Nhập lại thông tin | Người thử phải nhập lại tên/địa chỉ của cùng một điểm đã xác định để tiếp tục thao tác. | Số lần theo lượt, minh họa bằng mô tả ẩn danh và tách nhập điểm mới khỏi nhập lại điểm cũ. |
+| Lỗi ảnh hưởng kết quả | Ví dụ truy cập `/map` lỗi, kết quả về muộn, chọn sai đích, không mở được tuyến sau từ chối GPS. | Gắn FR, US hoặc TC tương ứng, ghi số lượt bị ảnh hưởng và môi trường. |
+
+Mẫu dòng dữ liệu `ma_luot,ma_nguoi_thu,thu_tu,cong_cu,ma_de,snapshot,ket_qua,ho_tro,thoi_gian_giay,so_lan_doi,so_lan_nhap_lai,ma_loi,ghi_chu_an_danh`. Trước khi chia sẻ, loại thông tin có thể nhận diện cá nhân. Mẫu này sẵn để thu kết quả, các chỉ số người dùng ở trên còn chờ đo.
+
+### Cách đưa ra quyết định sau phiên
+
+- Nếu MapAI đạt ngưỡng đã chốt và giảm việc đổi công cụ, xem các lượt bị lỗi còn tập trung ở FR nào để ưu tiên sửa trước khi mở rộng số người thử.
+- Nếu thời gian giảm nhưng tỷ lệ tự hoàn thành thấp hơn, tách các lượt có trợ giúp và đọc lỗi theo bước. Một người hoàn thành nhanh sau gợi ý chưa đủ để kết luận luồng dễ tự dùng.
+- Nếu chưa có bản tích hợp, ưu tiên chạy thử kịch bản điều phối trên prototype để sửa phiếu. Giữ riêng kết quả này khỏi phép so giá trị của sản phẩm. Khi đội có dữ liệu thật, ghi nhận quyết định PO, hướng backlog và ngày đo lại trong báo cáo. [Persona và mục tiêu](../sources/personas.md) · [Mẫu UAT](../W5/uat.md)

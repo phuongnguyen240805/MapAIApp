@@ -63,9 +63,9 @@ Rà soát trên `main` tại `ec6bf90`, cập nhật kiểm thử ngày 25/12/20
 
 | Mã | Đầu ra | Minh chứng | Đã có và phần cần bổ sung |
 |---|---|---|---|
-| W6-01 | [Final Working Product](W6/final.md) | Một phần | Có bản FE build được, kịch bản demo và test fixture. TC-03-B đạt khi chạy riêng sau một lượt timeout. Bản tích hợp và xác nhận bàn giao còn chờ. |
-| W6-02 | [Complete SDLC Artifact Repository](W6/index.md) | Một phần | Có đường dẫn theo sáu giai đoạn và ba ví dụ truy vết BG → TC. Cần quyền xem tài liệu ngoài repo và minh chứng thực thi ở các đầu mục còn thiếu. |
-| W6-03 | [AI Skills Kit](W6/skills/README.md) | Có | Có bốn skill theo đề cương và hai skill Figma, Scrum. Bài US-03 ghi đầu vào, đầu ra và điểm để kiểm lại theo từng vai trò. Review độc lập của nhóm còn chờ. |
-| W6-04 | [Product Value Assessment](W6/value.md) | Chờ | Có bài so sánh với công cụ quen dùng, phiếu ghi và bốn nhóm chỉ số theo BG-01–04. Cần lượt thử thật và số đo của cả hai công cụ. |
-| W6-05 | [Final Presentation](W6/slides.md) | Có | Có 10 slide Marp, lời dẫn 8 phút, phương án demo dự phòng và kết quả QA cập nhật. Nhóm cần duyệt và chạy thử phần trình bày. |
-| W6-06 | [Team Retrospective](W6/retro.md) | Chờ | Có bốn quan sát dẫn minh chứng, đề xuất cải tiến và khung biên bản. Cần cuộc họp, quyết định, người nhận việc và hạn kiểm lại. |
+| W6-01 | [Final Working Product](W6/final.md) | Một phần | Có bản FE build được, ma trận FR01–07, kịch bản đi luồng chính và lỗi, test fixture và mẫu xác nhận bàn giao. Bản tích hợp và xác nhận bàn giao còn chờ. |
+| W6-02 | [Complete SDLC Artifact Repository](W6/index.md) | Một phần | Có chỉ mục từ sáu giai đoạn, cách tra theo người đọc, sáu chuỗi truy vết và mẫu ghi minh chứng. Cần xác nhận quyền xem tài liệu ngoài repo và đầu ra thực thi còn thiếu. |
+| W6-03 | [AI Skills Kit](W6/skills/README.md) | Có | Sáu skill có ví dụ sát dự án và hướng dẫn bàn giao. Có bài kiểm chứng US-03 và bài dùng lại kit cho US-06. Review độc lập của nhóm còn chờ. |
+| W6-04 | [Product Value Assessment](W6/value.md) | Chờ | Có đề A/B, bảng phân thứ tự, mẫu lượt và cách tính chỉ số. Cần lượt thử thật và số đo của cả hai công cụ. |
+| W6-05 | [Final Presentation](W6/slides.md) | Có | Có 10 slide Marp, [lời dẫn theo slide và hỏi đáp](W6/presenter-guide.md), phương án demo dự phòng. Nhóm cần duyệt và diễn tập. |
+| W6-06 | [Team Retrospective](W6/retro.md) | Chờ | Có dữ liệu đầu vào, kịch bản họp 40 phút, câu hỏi và đề xuất R-A/B/C theo vấn đề của MapAI. Cần họp, quyết định, người nhận và hạn kiểm thực tế. |

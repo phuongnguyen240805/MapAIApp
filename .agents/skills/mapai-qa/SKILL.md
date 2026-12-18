@@ -28,3 +28,20 @@ Trả về TC/AC, điều kiện thử, lệnh, kỳ vọng, thực tế, trạn
 | Lưu có đúng người và đúng địa điểm? | TC-08-A/B trong kế hoạch. [Ca nghiệm thu](../../../docs/mapai-scrum/W4/cases.md#tc-08-a) | Backend có lưu, hai tài khoản fixture và thao tác qua Guest, ACK, tải lại, bỏ lưu. Ghi blocker khi FR07 còn ngoài snapshot. |
 
 Nếu test không ổn định, giữ kết quả từng lượt và trace. Với timeout ở gợi ý, ghi truy vấn đã gửi, trạng thái response, điều hướng giữa chừng và kết quả kỳ vọng. Với timeout ở khởi động Vite, ghi `Blocked` trước khi thực thi ca. [Ví dụ báo cáo tuần 6](../../../docs/mapai-scrum/W6/final.md)
+
+## Phiếu thực thi mẫu cho US-06
+
+**Chuẩn bị.** Dùng URL và SHA FE/BE đã chốt, tài khoản thử, browser profile sạch, một điểm đầu và đích giả lập hoặc công khai đã biết, và quyền GPS theo ca. Nếu dùng tuyến mẫu, ghi rõ API được mô phỏng và ranh giới sẽ kiểm. [Bản demo](../../../docs/mapai-scrum/W6/final.md) · [Ca định tuyến](../../../docs/mapai-scrum/W4/cases.md#tc-06-a)
+
+| Ca/nhánh | Bước quan sát | Minh chứng cần giữ |
+|---|---|---|
+| TC-06-A · Tuyến đi bộ | Chọn đích từ màn chi tiết, chọn điểm đầu hợp lệ, chọn đi bộ. So tên điểm và số liệu tóm tắt với request và tuyến. | Ảnh panel kèm mode, cặp tọa độ thử đã ẩn thông tin nếu cần, mã HTTP, SHA và trạng thái lớp tuyến vẽ trên bản đồ. |
+| TC-06-B · Từ chối GPS | Dùng phiên không lưu vị trí, chọn từ chối quyền, mở lại panel, nhập và chọn điểm đầu, giữ nguyên đích. | Trạng thái quyền, ảnh cho thấy ô nhập còn dùng được, request chứng minh điểm đầu lấy từ lựa chọn thủ công. |
+| TC-09-B · Route lỗi | Dùng response lỗi có kiểm soát hoặc môi trường thử được phép, hỏi cùng một tuyến. | Mã lỗi, thông báo tiếng Việt, có giữ điểm và chọn lại được hay không. Tách lỗi HTTP, timeout và UI. |
+| Kiểm lại sau sửa | Chạy lại đúng điều kiện đã lỗi và một ca đường đi thông thường. | SHA có bản sửa, kết quả mới theo từng tiêu chí, link issue cũ. |
+
+### Ghi trạng thái nhất quán giữa QA và checklist
+
+- `Đạt` cho đúng nhánh đã quan sát. `Một phần` khi AC có nhiều điều kiện và mới kiểm một phần. Ví dụ test `map-api.test.js` thấy `mode` trong payload, còn bản đồ vẽ tuyến thật cần bằng chứng khác. [Test API](../../../tests/map-api.test.js)
+- `Fail` khi thực thi được và thực tế lệch kỳ vọng, kể cả timeout của assertion sau khi ca đã bắt đầu. Ghi trạng thái tái kiểm riêng. `Blocked` khi chưa thể vào ca vì web server, account, quyền truy cập hoặc điều kiện dữ liệu.
+- `Chưa chạy` khi chưa có lượt thực thi. Mỗi bản ghi nên có ngày, bản chạy, dữ liệu, expected, actual, TC, tình trạng và bước tiếp theo. Khi đưa lên repo công khai, bỏ mật khẩu, token, thông tin cá nhân và dữ liệu vị trí thật của người thử. [Báo cáo QA](../../../docs/mapai-scrum/W5/test-report.md)

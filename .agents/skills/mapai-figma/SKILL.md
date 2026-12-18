@@ -30,3 +30,18 @@ Ghi SCR/US, frame, viewport, trạng thái, sai khác, AC và mục cần xác n
 | SCR-05/06 · Tài khoản | [Login](../../../src/pages/Login.jsx) · [Register](../../../src/pages/Register.jsx) | Nhãn trường, thông báo lỗi, thứ tự Tab và quay về URL yêu cầu sau đăng nhập. Đối chiếu với TC-07 trước khi bàn giao. |
 
 Một dòng bàn giao gồm node ID chi tiết, đường dẫn React, viewport, trạng thái, quan sát, sai khác và AC để QA kiểm. Ví dụ FR05 cần input điểm đầu còn dùng được sau khi từ chối GPS ở `390×844`. Nếu dữ liệu nguồn chỉ cho xem canvas, gắn trạng thái `Đã xem bố cục` và để mục token/Present chờ lượt có quyền xem layer.
+
+## Ví dụ review US-06 và PF-03 trên điện thoại
+
+Mở `18:1688` rồi tìm cụm Web - Bản đồ, frame chi tiết cho `SCR-04` và các variant `Form`, `GPSDenied`, `Route`, `Unavailable` theo design. Ghi node ID nào thực sự mở được. Dùng React đang chạy ở `390×844` để đối chiếu riêng. [Bản đối chiếu node](../../../docs/mapai-scrum/W2/check.md) · [Các variant thiết kế](../../../docs/mapai-scrum/sources/design.md) · [DirectionsPanel](../../../src/components/DirectionsPanel.jsx)
+
+| Điểm review | Thao tác và kết quả cần ghi |
+|---|---|
+| Chiều rộng và chồng panel | Mở chỉ đường khi đã có đích, ghi kích thước viewport và bề ngang panel theo layer/DOM. Snapshot có cấu hình chiều rộng `410px` ở trạng thái chuẩn bị. Kiểm tràn thực tế và khả năng bấm nút, kể cả khi bàn phím ảo mở. |
+| GPSDenied | Từ chối GPS từ phiên sạch rồi chạm ô điểm xuất phát. Kiểm trạng thái hiển thị, vị trí focus, khả năng chọn gợi ý và đích còn giữ được. |
+| Route và trạng thái lỗi | So vị trí các nút đổi phương tiện, thông tin khoảng cách/thời gian, thông báo khi tuyến lỗi và thứ tự focus khi quay lại panel. |
+| Handoff token | Khi đọc được layer, ghi token tham chiếu, giá trị quan sát, cách so React và ảnh theo đúng frame. Khi chỉ thấy canvas, ghi phần cần kiểm cùng người có quyền lớp thiết kế. |
+
+### Ví dụ dòng bàn giao cần xác minh
+
+`SCR-04 / GPSDenied · FR05 / TC-06-B · mobile 390×844`. Thiết kế cần cho người dùng chọn điểm đầu thủ công sau khi từ chối GPS. Đối chiếu `DirectionsPanel.jsx` và luồng định vị của `MapLibreView.jsx`. Đề xuất QA xác minh nút và input còn thao tác được trên mobile và bàn phím. Gắn frame chi tiết và kết quả đo vào dòng này sau khi thực hiện review. [TC-06-B](../../../docs/mapai-scrum/W4/cases.md#tc-06-b)
