@@ -10,7 +10,7 @@ Khách chưa biết tên quán có thể mô tả nhu cầu, đối chiếu ngu�
 
 |Yêu cầu|Hành vi và ngoại lệ|Story|Nghiệm thu|
 |---|---|---|---|
-|FR01 Bản đồ|Khách mở bản đồ, thử lại khi tải lỗi|US-02|TC-02-A/B|
+|FR01 Bản đồ|Người dùng mở bản đồ, thử lại khi tải lỗi. Khách được chuyển tới đăng nhập trong snapshot|US-02|TC-02-A/B|
 |FR02 Tìm kiếm|Đồng bộ ghim và thẻ, bỏ kết quả cũ về muộn|US-03|TC-03-A/B|
 |FR03 Chi tiết|Hiện nguồn và nhãn thiếu dữ liệu|US-04|TC-04-A/B|
 |FR04 Trợ lý|Hỏi lại nếu thiếu khu vực, giữ câu khi lỗi|US-05|TC-05-A/B|
@@ -26,4 +26,6 @@ US-01 kiểm tra thiết kế, US-09 kiểm tra bàn phím và responsive, US-10
 Trip Planner chưa được xác nhận trong 10 story. Nếu đưa vào MVP, thêm US-11 “Là khách tự túc, tôi muốn sắp xếp điểm đến theo ngày để theo dõi chuyến đi.” Khi thêm hai điểm rồi đổi thứ tự và tải lại, thứ tự mới phải được giữ. Khi lưu lỗi, giữ bản nháp và cho thử lại. Sau khi duyệt, cập nhật journey, ERD, API, RTM và test.
 
 ## Baseline reconciliation 25/12
-Snapshot nguồn đã được xác định: f082019. FR01–06 có code frontend; FR07 chưa có evidence đủ. Các flow Trip Planner, offline và Capacitor trong Discovery thuộc nhánh khác, không tự thêm vào phạm vi baseline. Figma live chưa truy cập được; prototype HTML là minh họa, không thay thế kiểm thử.
+Snapshot nhập từ `f082019`. FR01–06 có code frontend. `/map` yêu cầu đăng nhập theo [router](../../../src/App.jsx). MapLibre dùng MapTiler khi cấu hình khóa và dùng style demo khi thiếu khóa. FR07 là yêu cầu ưu tiên trong backlog và chưa có route `/saved` hoặc hợp đồng lưu trong snapshot. PO cần chốt môi trường demo, quyền Guest và quyết định giữ FR07 là điều kiện phát hành hay bàn giao theo giai đoạn.
+
+[Trip Planner tại 742f1ab](https://github.com/PhamCongPhu123/MapAi_test/commit/742f1ab), offline và Capacitor thuộc MapAi_test. Xem [phân biệt các nguồn](../evidence/source-baseline.md) và [đối chiếu Figma](check.md).
