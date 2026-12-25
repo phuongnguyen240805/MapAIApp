@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MapAI · Đà Nẵng</title>
+<style>body{background:#edf5f2;color:#123836;font:17px/1.5 system-ui;margin:5% auto;padding:0 16px;max-width:850px}header{display:flex;justify-content:space-between;align-items:center}main{background:white;border-radius:24px;padding:5%;margin-top:24px}button,input{padding:13px;border:1px solid #176357;border-radius:12px;font:inherit;margin:4px 0;max-width:100%;box-sizing:border-box}button{background:#105a50;color:white;cursor:pointer}input{width:min(100%,420px)}small{color:#45655f}svg{width:100%;background:#f6f2dc;border-radius:16px;margin-top:1em}h1{font-size:clamp(25px,5vw,40px);line-height:1.18}</style>
+<header><b>MapAI / Đà Nẵng</b><small>Prototype · Dữ liệu mẫu</small></header><main>
+<h1>Hôm nay bạn muốn đi đâu?</h1><form><label for="q">Tìm “ăn” hoặc “cà phê”</label><br><input id="q" value="ăn"><button>Tìm địa điểm</button></form>
+<svg viewBox="0 0 600 180" aria-label="Sơ đồ mô phỏng"><path stroke="#ade2ec" stroke-width="70" fill="none" d="M370 -20 Q240 90 395 210"/><path stroke="white" stroke-width="16" fill="none" d="M0 80H600 M130 0V180 M480 0V180 M0 140H600"/><path id="line" fill="none" stroke="#076c64" stroke-width="6" stroke-dasharray="9 4"/><circle cx="130" cy="140" r="8" fill="#076c64"/><text x="30" y="125">Chỗ ở</text><circle id="pin" cx="480" cy="80" r="10" fill="#cd5337" visibility="hidden"/></svg>
+<section aria-live="polite"></section><small>Sơ đồ giả lập, không dùng để định vị hay chỉ đường thực tế.</small></main>
+<script>
+const el=x=>document.querySelector(x),out=el('section'),line=el('#line'),pin=el('#pin');let nameP,x;
+el('form').onsubmit=e=>{e.preventDefault();let q=el('#q').value.trim().toLowerCase();line.setAttribute('d','');nameP=/ăn|bếp/.test(q)?'Bếp Nhà':/cà phê|góc/.test(q)?'Góc Xanh':'';x=nameP==='Bếp Nhà'?480:220;pin.setAttribute('cx',x);pin.setAttribute('visibility',nameP?'visible':'hidden');out.innerHTML=nameP?'<p>1 kết quả · Nguồn mẫu</p><button onclick="detail()">'+nameP+'</button>':'<p>Không tìm thấy. Thử “ăn” hoặc “cà phê”.</p>'};
+function detail(){out.innerHTML='<h2>'+nameP+'</h2><p>Nguồn mẫu · Chưa có đánh giá</p><button onclick="route()">Xem đường từ chỗ ở</button>'}
+function route(){line.setAttribute('d','M130 140 V80 H'+x);out.innerHTML='<p>Chỗ ở → '+nameP+' · Tuyến mô phỏng</p><button onclick="backDetail()">Quay lại</button>'}
+function backDetail(){line.setAttribute('d','');detail()}</script></html>
