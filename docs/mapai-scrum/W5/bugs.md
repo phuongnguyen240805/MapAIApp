@@ -21,3 +21,10 @@ Mỗi lỗi ghi ID, TC, môi trường, bước tái hiện, kỳ vọng, thực
 - DEV-04: 4 cảnh báo hook dependency tồn tại, chưa xử lý.
 - SEC-01 và PERF-01 vẫn mở.
 - Không đóng lỗi UI hoặc API chưa được kiểm thử; kết quả chỉ xác nhận lint, build và 4 unit tests.
+
+## Phát hiện tiếp theo
+
+| ID | Điều kiện kiểm lại | Kết quả |
+|---|---|---|
+| DEV-05 · TC-03-B | Tại ô tìm kiếm bản đồ, cho request A trả trễ hơn B, nhập lần lượt A rồi B cách nhau trên 1 giây | Kết quả đọc code baseline có thể ghi đè B bằng A. Sửa tại `2c1d498` bằng cleanup theo query. Build/lint đạt. Cần kiểm lại thứ tự kết quả trên browser và trạng thái Partial/Empty |
+| DEP-01 · W5-04 | HTTP GET trực tiếp `/trip-planner` ở URL demo dẫn trong Dot | 404 ngày 25/12/2026, trong khi `/` trả 200. Xác nhận dự án và SHA của deployment trước khi quyết định sửa fallback hay URL |
