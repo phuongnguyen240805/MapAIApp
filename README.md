@@ -102,5 +102,3 @@ Nhóm 4 người đề xuất PO/BA; FE/UX; API/DevOps; QA/SM. Nếu 3, chia cô
 - [Figma](https://www.figma.com/design/A1yooIiCWTR1llum18UrvB/MapAI-%E2%80%93-Giao-di%E1%BB%87n-React-Web?node-id=18-1688) và [đối chiếu với code](docs/mapai-scrum/W2/check.md)
 - [Nguồn code và lịch sử gốc](https://github.com/MapAI-Your-AI-Map/MapAI_FE)
 - [Quy trình đóng góp](CONTRIBUTING.md)
-
-[Lịch 58 commit](docs/mapai-scrum/evidence/main-commit-schedule.md) [Nhật ký sắp xếp lịch sử](docs/mapai-scrum/evidence/source-baseline.md#sắp-xếp-lịch-sử-mapaiapp)
