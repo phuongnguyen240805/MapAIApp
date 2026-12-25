@@ -34,3 +34,12 @@ Ghi SHA, môi trường, thiết bị, ngày và người kiểm tra trước m�
 | node --test tests/validators.test.js | PASS | 4/4 ca; không phải integration |
 | 20 ca nghiệm thu | Chưa chạy | Không có backend/credentials và thiết bị thật |
 | Smoke HTTP Vite preview | PASS | /, /map, /login, /explore trả 200; không phải browser E2E |
+
+## Retest ngày 25/12 sau bản sửa lint
+| Kiểm tra | Kết quả | Giới hạn |
+|---|---|---|
+| npm ci | PASS | Cài dependency |
+| npm run lint | PASS (exit 0) | 0 errors; 4 warnings cũ |
+| npm test | PASS 4/4 | Unit validator, không phải E2E |
+| npm run build | PASS | Cảnh báo bundle vẫn còn |
+| Explore UI / API / UAT | Chưa chạy | Chưa có môi trường browser + backend đã xác minh |
