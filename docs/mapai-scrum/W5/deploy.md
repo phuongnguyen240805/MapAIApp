@@ -6,5 +6,11 @@ Kiểm tra HTTPS, truy cập trực tiếp và tải lại /trip-planner nếu �
 |---|---|---|---|---|
 |—|—|Chưa xác minh|—|—|
 
-## Trạng thái baseline
-Build local thành công; deployment URL, cấu hình backend, revision thực tế, HTTPS và deep-link chưa được xác minh. Không tạo tag phát hành hay tuyên bố deployed MVP khi chưa có chứng cứ.
+## GET kiểm tra ngày 25/12/2026
+
+| URL tham chiếu từ Dot | HTTP |
+|---|---:|
+| [Trang chủ](https://mapai-test.phupc-23ite.workers.dev/) | 200 |
+| [Truy cập trực tiếp Trip Planner](https://mapai-test.phupc-23ite.workers.dev/trip-planner) | 404 |
+
+Đã kiểm tra qua HTTPS. Chưa xác định SHA đang deploy, backend và route thuộc baseline MapAIApp. Điều kiện bàn giao là ghi URL + SHA đúng bản, sau đó kiểm tải lại `/map`, tài khoản demo và luồng tìm → xem → mở đường. Chỉ áp dụng Trip Planner khi phát hành bản có route này.

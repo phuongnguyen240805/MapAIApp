@@ -1,4 +1,4 @@
-# Báo cáo kiểm thử ứng dụng · Chưa chạy
+# Báo cáo kiểm thử MapAIApp
 
 Ghi SHA, môi trường, thiết bị, ngày và người kiểm tra trước mỗi đợt. Tính tỷ lệ đạt trên số ca đã chạy và báo riêng số chưa chạy.
 
@@ -9,7 +9,7 @@ Ghi SHA, môi trường, thiết bị, ngày và người kiểm tra trước m�
 |TC-02-A|Chưa chạy|—|—|
 |TC-02-B|Chưa chạy|—|—|
 |TC-03-A|Chưa chạy|—|—|
-|TC-03-B|Chưa chạy|—|—|
+|TC-03-B|Chưa chạy đủ AC|Đã thêm cleanup ở ô tìm kiếm. Cần browser với hai phản hồi sai thứ tự và kiểm trạng thái Partial/Empty|DEV-05|
 |TC-04-A|Chưa chạy|—|—|
 |TC-04-B|Chưa chạy|—|—|
 |TC-05-A|Chưa chạy|—|—|
@@ -22,7 +22,7 @@ Ghi SHA, môi trường, thiết bị, ngày và người kiểm tra trước m�
 |TC-08-B|Chưa chạy|—|—|
 |TC-09-A|Chưa chạy|—|—|
 |TC-09-B|Chưa chạy|—|—|
-|TC-10-A|Chưa chạy|—|—|
+|TC-10-A|Bị chặn|Trang chủ URL tham chiếu 200, Trip Planner 404, chưa xác định SHA deploy đúng baseline|[Kết quả GET](deploy.md)|
 |TC-10-B|Chưa chạy|—|—|
 
 ## Kiểm tra kỹ thuật độc lập (không thay cho 20 AC)
@@ -43,3 +43,7 @@ Ghi SHA, môi trường, thiết bị, ngày và người kiểm tra trước m�
 | npm test | PASS 4/4 | Unit validator, không phải E2E |
 | npm run build | PASS | Cảnh báo bundle vẫn còn |
 | Explore UI / API / UAT | Chưa chạy | Chưa có môi trường browser + backend đã xác minh |
+
+## Lượt kiểm tra tại 5111efa
+
+`npm test` đạt 7/7 (4 unit validator và 3 service/HTTP client với fixture). `npm run build` đạt, còn cảnh báo kích thước bundle. `npm run lint` exit 0, còn 4 cảnh báo cũ. Kết quả fixture và compile được ghi riêng với 20 AC. Xem [kết quả chi tiết](../W4/results.md).
