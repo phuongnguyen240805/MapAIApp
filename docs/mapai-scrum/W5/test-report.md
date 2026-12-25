@@ -1,0 +1,36 @@
+# Báo cáo kiểm thử ứng dụng · Chưa chạy
+
+Ghi SHA, môi trường, thiết bị, ngày và người kiểm tra trước mỗi đợt. Tính tỷ lệ đạt trên số ca đã chạy và báo riêng số chưa chạy.
+
+|Case|Trạng thái|Thực tế|Log / lỗi|
+|---|---|---|---|
+|TC-01-A|Chưa chạy|—|—|
+|TC-01-B|Chưa chạy|—|—|
+|TC-02-A|Chưa chạy|—|—|
+|TC-02-B|Chưa chạy|—|—|
+|TC-03-A|Chưa chạy|—|—|
+|TC-03-B|Chưa chạy|—|—|
+|TC-04-A|Chưa chạy|—|—|
+|TC-04-B|Chưa chạy|—|—|
+|TC-05-A|Chưa chạy|—|—|
+|TC-05-B|Chưa chạy|—|—|
+|TC-06-A|Chưa chạy|—|—|
+|TC-06-B|Chưa chạy|—|—|
+|TC-07-A|Chưa chạy|—|—|
+|TC-07-B|Chưa chạy|—|—|
+|TC-08-A|Chưa chạy|—|—|
+|TC-08-B|Chưa chạy|—|—|
+|TC-09-A|Chưa chạy|—|—|
+|TC-09-B|Chưa chạy|—|—|
+|TC-10-A|Chưa chạy|—|—|
+|TC-10-B|Chưa chạy|—|—|
+
+## Kiểm tra kỹ thuật độc lập (không thay cho 20 AC)
+| Kiểm tra | Kết quả | Ghi chú |
+|---|---|---|
+| npm ci | PASS | 245 packages |
+| npm run build | PASS | Vite 8.0.1, cảnh báo size bundle |
+| npm run lint | FAIL | 6 errors / 4 warnings |
+| node --test tests/validators.test.js | PASS | 4/4 ca; không phải integration |
+| 20 ca nghiệm thu | Chưa chạy | Không có backend/credentials và thiết bị thật |
+| Smoke HTTP Vite preview | PASS | /, /map, /login, /explore trả 200; không phải browser E2E |
